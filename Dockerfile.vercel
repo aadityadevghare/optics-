@@ -22,8 +22,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && docker-php-ext-install -j"$(nproc)" \
         mysqli \
         pdo_mysql \
-        pdo_sqlite \
-        sqlite3 \
         intl \
         gd \
         zip \
