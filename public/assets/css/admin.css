@@ -1,0 +1,44 @@
+/**
+ * FILE: admin.css
+ *
+ * PURPOSE:
+ * Styling for the Admin / Owner Panel dark executive sidebar, stock deadlock
+ * alert surfaces, and management tables.
+ *
+ * LOCATION:
+ * public/assets/css/
+ */
+
+.os-sidebar-admin {
+    background: linear-gradient(180deg, #072435 0%, #0a344a 55%, #124865 100%);
+    color: #e2ecf4;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.os-sidebar-admin .os-nav-section-label {
+    color: #8cc6e3;
+}
+
+.os-sidebar-admin .os-sidebar-link {
+    color: #d7e5f0;
+}
+
+.os-sidebar-admin .os-sidebar-link:hover {
+    background: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
+}
+
+.os-sidebar-admin .os-sidebar-link.is-active {
+    background: rgba(124, 212, 245, 0.18);
+    color: #ffffff;
+    box-shadow: inset 3px 0 0 #7cd4f5;
+}
+
+.os-sidebar-admin .os-sidebar-link.is-disabled {
+    color: #7c9cb0;
+}
+
+.os-sidebar-admin .os-phase-tag {
+    background: rgba(255, 255, 255, 0.1);
+    color: #bfe0f2;
+}

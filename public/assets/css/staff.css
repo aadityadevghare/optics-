@@ -1,0 +1,30 @@
+/**
+ * FILE: staff.css
+ *
+ * PURPOSE:
+ * Styling for the Staff Operations Panel focused on high-contrast legibility,
+ * quick counter actions, and USB barcode lookup surfaces.
+ *
+ * LOCATION:
+ * public/assets/css/
+ */
+
+.os-sidebar-staff {
+    background: linear-gradient(180deg, #ffffff 0%, #eef4f9 65%, #e2eef7 100%);
+    border-right: 1px solid #d7e3ee;
+}
+
+.os-sidebar-staff .os-sidebar-link {
+    color: var(--os-navy-soft);
+}
+
+.os-sidebar-staff .os-sidebar-link:hover {
+    background: var(--os-teal-soft);
+    color: var(--os-navy);
+}
+
+.os-sidebar-staff .os-sidebar-link.is-active {
+    background: linear-gradient(135deg, #0a344a 0%, #114d6c 100%);
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(10, 52, 74, 0.16);
+}
