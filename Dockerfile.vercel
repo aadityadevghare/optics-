@@ -44,8 +44,8 @@ RUN if [ ! -f /var/www/html/app/Config/App.php ]; then \
 RUN rm -f /var/www/html/.env \
     && composer install --no-dev --optimize-autoloader --no-interaction \
     && mkdir -p /tmp/optivista_writable/cache /tmp/optivista_writable/logs /tmp/optivista_writable/session /tmp/optivista_writable/uploads /tmp/optivista_writable/hrms_docs /tmp/optivista_writable/prescriptions /opt \
-    && VERCEL=1 VERCEL_SQLITE_PATH=/opt/optivista_seed.sqlite php spark migrate --all \
-    && VERCEL=1 VERCEL_SQLITE_PATH=/opt/optivista_seed.sqlite php spark db:seed DatabaseSeeder \
+    && CI_ENVIRONMENT=development VERCEL=1 VERCEL_SQLITE_PATH=/opt/optivista_seed.sqlite php spark migrate --all \
+    && CI_ENVIRONMENT=development VERCEL=1 VERCEL_SQLITE_PATH=/opt/optivista_seed.sqlite php spark db:seed DatabaseSeeder \
     && chmod 666 /opt/optivista_seed.sqlite \
     && chown -R www-data:www-data /var/www/html/writable /var/www/html/public/assets/uploads
 
