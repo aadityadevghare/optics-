@@ -315,4 +315,24 @@ class LostSalesModel extends Model
 
         return $sent;
     }
+
+    /**
+     * FUNCTION: deleteEnquiry()
+     *
+     * PURPOSE:
+     * Removes a customer walk-in enquiry and its linked follow-ups/lost-sales tracker rows.
+     */
+    public function deleteEnquiry(int $enquiryId): bool
+    {
+        $row = $this->db->table('customer_enquiries')->where('id', $enquiryId)->get()->getRowArray();
+        if (! $row) {
+            return false;
+        }
+
+        $this->db->table('customer_followups')->where('enquiry_id', $enquiryId)->delete();
+        $this->db->table('lost_sales_records')->where('enquiry_id', $enquiryId)->delete();
+        $this->db->table('customer_enquiries')->where('id', $enquiryId)->delete();
+
+        return true;
+    }
 }

@@ -123,8 +123,10 @@ class StyleDNAController extends BaseController
         }
 
         return $this->renderView('customer/style_dna/public_card', [
-            'pageTitle' => $profile['archetype_name'] . ' — Optical Stop Style DNA',
-            'profile'   => $profile,
+            'pageTitle'       => $profile['archetype_name'] . ' — OptiVista Style DNA',
+            'metaDescription' => 'Personalized OptiVista Style DNA eyewear archetype profile.',
+            'metaRobots'      => 'noindex, nofollow',
+            'profile'         => $profile,
         ]);
     }
 }

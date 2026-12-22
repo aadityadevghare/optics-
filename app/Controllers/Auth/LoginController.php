@@ -66,7 +66,8 @@ class LoginController extends BaseController
         }
 
         return $this->renderView('auth/login', [
-            'pageTitle' => 'Sign In — OPTICAL STOP',
+            'pageTitle'  => 'Sign In — OptiVista',
+            'metaRobots' => 'noindex, nofollow',
         ]);
     }
 
@@ -219,7 +220,8 @@ class LoginController extends BaseController
         }
 
         return $this->renderView('auth/forgot_password', [
-            'pageTitle' => 'Forgot Password — OPTICAL STOP',
+            'pageTitle'  => 'Forgot Password — OptiVista',
+            'metaRobots' => 'noindex, nofollow',
         ]);
     }
 
@@ -291,8 +293,9 @@ class LoginController extends BaseController
         }
 
         return $this->renderView('auth/reset_password', [
-            'pageTitle' => 'Reset Password — OPTICAL STOP',
-            'token'     => $token,
+            'pageTitle'  => 'Reset Password — OptiVista',
+            'metaRobots' => 'noindex, nofollow',
+            'token'      => $token,
         ]);
     }
 

@@ -204,8 +204,10 @@ class FrameVotingController extends BaseController
         }
 
         return $this->renderView('customer/frame_voting/public_poll', [
-            'pageTitle' => $poll['title'] . ' — Family Frame Vote',
-            'poll'      => $poll,
+            'pageTitle'       => $poll['title'] . ' — Family Frame Vote | OptiVista',
+            'metaDescription' => 'Private family frame voting link hosted on OptiVista.',
+            'metaRobots'      => 'noindex, nofollow',
+            'poll'            => $poll,
         ]);
     }
 

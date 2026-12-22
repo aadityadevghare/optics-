@@ -996,6 +996,12 @@ class OrderModel extends Model
             log_message('warning', '[PosNotificationQueue] Skipped queuing draft: {msg}', ['msg' => $e->getMessage()]);
         }
 
+        try {
+            (new HrmsModel())->recordSaleCommissionAndTargets($orderId);
+        } catch (\Throwable $e) {
+            log_message('warning', '[HrmsAutoCommission] Skipped POS hook: {msg}', ['msg' => $e->getMessage()]);
+        }
+
         return [
             'ok'           => true,
             'message'      => 'Generated bill ' . $invoiceNumber . ' (' . format_inr($grandTotal) . ').',
@@ -1097,6 +1103,12 @@ class OrderModel extends Model
         }
 
         $this->db->transCommit();
+
+        try {
+            (new HrmsModel())->recordSaleCommissionAndTargets($orderId);
+        } catch (\Throwable $e) {
+            log_message('warning', '[HrmsAutoCommission] Skipped approval hook: {msg}', ['msg' => $e->getMessage()]);
+        }
 
         return ['ok' => true, 'message' => 'Approved order ' . $order['order_number'] . ' — Tax Invoice ' . $invNo . ' unlocked & loyalty points credited!'];
     }

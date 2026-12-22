@@ -130,14 +130,7 @@ $dashUrl = match ($role) {
                     <i class="bi bi-list fs-5"></i>
                 </button>
                 <a href="<?= site_url('/') ?>" class="lk-logo" aria-label="<?= esc($store->brandName) ?> Home" title="<?= esc($store->brandName . ' — ' . $store->tagline) ?>">
-                    <svg viewBox="0 0 64 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="17" cy="16" r="10.5" stroke="#080d20" stroke-width="4.4"/>
-                        <circle cx="47" cy="16" r="10.5" stroke="#000042" stroke-width="4.4"/>
-                        <path d="M27 13 C30 8.5, 34 8.5, 37 13" stroke="#080d20" stroke-width="4" stroke-linecap="round"/>
-                        <circle cx="17" cy="16" r="2.8" fill="#00bac6"/>
-                        <circle cx="47" cy="16" r="2.8" fill="#00bac6"/>
-                    </svg>
-                    <span class="fw-extrabold d-none d-xl-inline" style="color:#080d20;font-size:15px;letter-spacing:0.08em"><?= esc($store->brandName) ?></span>
+                    <?= view('components/_optivista_logo', ['logoTheme' => 'light', 'logoMode' => 'full', 'logoUid' => 'lkhdr']) ?>
                 </a>
             </div>
 

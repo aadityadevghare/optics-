@@ -185,8 +185,22 @@
     justify-content: center;
 }
 @media (max-width: 767px) {
-    .lk-col-hero-overlay { padding: 28px; min-height: 290px; }
-    .lk-col-hero-banner { min-height: 290px; }
+    .lk-col-hero-banner {
+        min-height: 0;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .lk-col-hero-banner img {
+        position: relative;
+        inset: auto;
+        height: clamp(190px, 50vw, 260px);
+        object-position: center 25%;
+    }
+    .lk-col-hero-overlay {
+        padding: 20px 22px;
+        min-height: 0;
+        background: #0b1628;
+    }
 }
 
 .lk-col-split-card {
@@ -216,6 +230,14 @@
     flex-direction: column;
     justify-content: flex-end;
     color: #fff;
+}
+@media (max-width: 767px) {
+    .lk-col-split-card {
+        height: clamp(240px, 58vw, 310px);
+    }
+    .lk-col-split-overlay {
+        padding: 20px;
+    }
 }
 
 /* Shop by Gender Tiles */
@@ -671,7 +693,38 @@
 }
 
 @media (max-width: 991px) {
-    .lk-eyetest-photo, .lk-bogo-photo { width: 100%; opacity: 0.25; }
-    .lk-eyetest-fade, .lk-bogo-fade { display: none; }
-    .lk-eyetest-content, .lk-bogo-content { padding: 36px 0; }
+    .lk-eyetest-band,
+    .lk-bogo-banner {
+        flex-direction: column;
+        align-items: stretch;
+        min-height: 0;
+    }
+    .lk-eyetest-photo,
+    .lk-bogo-photo {
+        position: relative;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        width: 100%;
+        height: clamp(200px, 52vw, 310px);
+        opacity: 1;
+    }
+    .lk-eyetest-photo img,
+    .lk-bogo-photo img {
+        object-fit: cover;
+        object-position: center 25%;
+    }
+    .lk-eyetest-fade,
+    .lk-bogo-fade {
+        display: none;
+    }
+    .lk-eyetest-content,
+    .lk-bogo-content {
+        padding: 26px 0 34px;
+        max-width: 100%;
+    }
+    .lk-bogo-btn {
+        width: 100%;
+        padding: 12px 24px;
+    }
 }

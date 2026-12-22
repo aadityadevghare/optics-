@@ -259,6 +259,70 @@ class InventoryModel extends Model
     }
 
     /**
+     * FUNCTION: updateSupplier()
+     *
+     * PURPOSE:
+     * Updates an existing optical supplier's contact and city information.
+     *
+     * @param array<string, mixed> $data
+     */
+    public function updateSupplier(int $supplierId, array $data): bool
+    {
+        return (bool) $this->db->table('suppliers')->where('id', $supplierId)->update([
+            'name'           => $data['name'],
+            'contact_person' => $data['contact_person'] ?: null,
+            'phone'          => $data['phone'] ?: null,
+            'email'          => $data['email'] ?: null,
+            'city'           => $data['city'] ?: null,
+            'updated_at'     => date('Y-m-d H:i:s'),
+        ]);
+    }
+
+    /**
+     * FUNCTION: toggleSupplierActive()
+     *
+     * PURPOSE:
+     * Revokes or re-activates a supplier account.
+     */
+    public function toggleSupplierActive(int $supplierId): ?int
+    {
+        $row = $this->db->table('suppliers')->where('id', $supplierId)->get()->getRowArray();
+        if (! $row) {
+            return null;
+        }
+        $next = ((int) $row['is_active'] === 1) ? 0 : 1;
+        $this->db->table('suppliers')->where('id', $supplierId)->update([
+            'is_active'  => $next,
+            'updated_at' => date('Y-m-d H:i:s'),
+        ]);
+
+        return $next;
+    }
+
+    /**
+     * FUNCTION: deleteSupplier()
+     *
+     * PURPOSE:
+     * Deletes a supplier without historical purchase receipts, otherwise rejects cleanly.
+     *
+     * @return array{ok: bool, message: string}
+     */
+    public function deleteSupplier(int $supplierId): array
+    {
+        $row = $this->db->table('suppliers')->where('id', $supplierId)->get()->getRowArray();
+        if (! $row) {
+            return ['ok' => false, 'message' => 'Supplier not found.'];
+        }
+        $linked = $this->db->table('stock_purchases')->where('supplier_id', $supplierId)->countAllResults();
+        if ($linked > 0) {
+            return ['ok' => false, 'message' => 'Cannot delete supplier "' . $row['name'] . '" because ' . $linked . ' purchase receipt(s) reference it. Use Revoke instead.'];
+        }
+        $this->db->table('suppliers')->where('id', $supplierId)->delete();
+
+        return ['ok' => true, 'message' => 'Supplier "' . $row['name'] . '" deleted.'];
+    }
+
+    /**
      * FUNCTION: getRecentPurchases()
      *
      * PURPOSE:

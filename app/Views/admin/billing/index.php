@@ -180,15 +180,27 @@ $pendingApprovals = array_values(array_filter(
                         <br><small class="os-muted"><?= esc(ucfirst((string) $ord['payment_status'])) ?></small>
                     </td>
                     <td>
-                        <form action="<?= site_url('admin/orders/status/' . $ord['id']) ?>" method="post" class="os-inline-form">
-                            <?= csrf_field() ?>
-                            <select name="order_status" class="os-input">
-                                <?php foreach (['pending_approval' => 'Pending Approval', 'confirmed' => 'Approved / Confirmed', 'processing' => 'Lens Crafting & QC', 'shipped' => 'Out for Delivery', 'completed' => 'Delivered', 'cancelled' => 'Cancelled', 'returned' => 'Returned'] as $st => $stLabel): ?>
-                                    <option value="<?= $st ?>" <?= $ord['order_status'] === $st ? 'selected' : '' ?>><?= $stLabel ?></option>
-                                <?php endforeach; ?>
-                            </select>
-                            <button type="submit" class="os-btn os-btn-outline os-btn-sm">Update</button>
-                        </form>
+                        <div class="os-action-row">
+                            <form action="<?= site_url('admin/orders/status/' . $ord['id']) ?>" method="post" class="os-inline-form">
+                                <?= csrf_field() ?>
+                                <select name="order_status" class="os-input">
+                                    <?php foreach (['pending_approval' => 'Pending Approval', 'confirmed' => 'Approved / Confirmed', 'processing' => 'Lens Crafting & QC', 'shipped' => 'Out for Delivery', 'completed' => 'Delivered', 'cancelled' => 'Cancelled', 'returned' => 'Returned'] as $st => $stLabel): ?>
+                                        <option value="<?= $st ?>" <?= $ord['order_status'] === $st ? 'selected' : '' ?>><?= $stLabel ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                                <button type="submit" class="os-btn os-btn-outline os-btn-sm">Save</button>
+                            </form>
+                            <?php if (! in_array($ord['order_status'], ['cancelled', 'returned'], true)): ?>
+                                <form action="<?= site_url('admin/orders/revoke/' . $ord['id']) ?>" method="post" class="os-inline-form">
+                                    <?= csrf_field() ?>
+                                    <button type="submit" class="os-btn os-btn-warn os-btn-sm">Revoke</button>
+                                </form>
+                            <?php endif; ?>
+                            <form action="<?= site_url('admin/orders/delete/' . $ord['id']) ?>" method="post" class="os-inline-form">
+                                <?= csrf_field() ?>
+                                <button type="submit" class="os-btn os-btn-danger os-btn-sm">Trash</button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
             <?php endforeach; ?>

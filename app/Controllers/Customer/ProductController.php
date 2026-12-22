@@ -79,13 +79,26 @@ class ProductController extends BaseController
 
         $products      = $this->productModel->getFilteredCatalog($filters);
         $filterOptions = $this->productModel->getFilterOptions();
+        $catTitle      = $filters['category'] !== '' ? ucwords(str_replace('-', ' ', $filters['category'])) : 'Eyewear & Lenses';
+        $canonical     = $filters['category'] !== ''
+            ? site_url('shop?category=' . rawurlencode($filters['category']))
+            : site_url('shop');
 
         return $this->renderView('customer/products/index', [
-            'pageTitle'     => 'Shop Eyewear & Lenses — OPTICAL STOP',
-            'filters'       => $filters,
-            'products'      => $products,
-            'filterOptions' => $filterOptions,
-            'searchQuery'   => $filters['q'],
+            'pageTitle'       => 'Shop ' . $catTitle . ' — OptiVista',
+            'metaDescription' => 'Explore ' . count($products) . ' handcrafted ' . strtolower($catTitle) . ' at OptiVista. Filter by shape, titanium or acetate material, brand, color & INR price with virtual 3D try-on.',
+            'canonicalUrl'    => $canonical,
+            'jsonLdSchemas'   => [[
+                '@context'       => 'https://schema.org',
+                '@type'          => 'CollectionPage',
+                'name'           => 'Shop ' . $catTitle . ' — OptiVista',
+                'url'            => $canonical,
+                'numberOfItems'  => count($products),
+            ]],
+            'filters'         => $filters,
+            'products'        => $products,
+            'filterOptions'   => $filterOptions,
+            'searchQuery'     => $filters['q'],
         ]);
     }
 
@@ -119,8 +132,58 @@ class ProductController extends BaseController
             $inWishlist = (new CustomerModel())->isInWishlist((int) $customer['id'], (int) $product['id']);
         }
 
+        $productUrl = site_url('product/' . $product['slug']);
+        $imgUrl     = ! empty($product['primary_image'])
+            ? base_url((string) $product['primary_image'])
+            : base_url('assets/lensora/images/hero-eyeglasses.jpg');
+        $inStock    = ((int) ($product['stock_qty'] ?? ($product['available_stock'] ?? 0))) > 0;
+        $descText   = trim((string) ($product['short_description'] ?: ($product['description'] ?? '')));
+        if ($descText === '') {
+            $descText = $product['name'] . ' by ' . ($product['brand_name'] ?? 'OptiVista') . ' in ' . ($product['frame_shape'] ?? 'Classic') . ' ' . ($product['frame_material'] ?? 'Optical') . '.';
+        }
+
+        $productSchemas = [
+            [
+                '@context'    => 'https://schema.org',
+                '@type'       => 'Product',
+                'name'        => $product['name'],
+                'sku'         => $product['sku'] ?? ('OV-' . $product['id']),
+                'description' => $descText,
+                'image'       => [$imgUrl],
+                'brand'       => [
+                    '@type' => 'Brand',
+                    'name'  => $product['brand_name'] ?? 'OptiVista',
+                ],
+                'material'    => $product['frame_material'] ?? null,
+                'color'       => $product['frame_color'] ?? null,
+                'category'    => $product['category_name'] ?? 'Eyewear',
+                'offers'      => [
+                    '@type'         => 'Offer',
+                    'url'           => $productUrl,
+                    'priceCurrency' => 'INR',
+                    'price'         => number_format((float) ($product['selling_price'] ?? 0), 2, '.', ''),
+                    'availability'  => $inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+                    'itemCondition' => 'https://schema.org/NewCondition',
+                ],
+            ],
+            [
+                '@context'        => 'https://schema.org',
+                '@type'           => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => site_url('/')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Shop', 'item' => site_url('shop')],
+                    ['@type' => 'ListItem', 'position' => 3, 'name' => $product['name'], 'item' => $productUrl],
+                ],
+            ],
+        ];
+
         return $this->renderView('customer/products/show', [
-            'pageTitle'       => $product['name'] . ' — OPTICAL STOP',
+            'pageTitle'       => $product['name'] . ' — OptiVista',
+            'metaDescription' => $descText . ' Price: ' . format_inr((float) ($product['selling_price'] ?? 0), false) . '. Try virtually in 3D at OptiVista.',
+            'canonicalUrl'    => $productUrl,
+            'ogType'          => 'product',
+            'metaImage'       => $imgUrl,
+            'jsonLdSchemas'   => $productSchemas,
             'product'         => $product,
             'relatedProducts' => $related,
             'inWishlist'      => $inWishlist,
@@ -157,7 +220,9 @@ class ProductController extends BaseController
         ]);
 
         return $this->renderView('customer/products/compare', [
-            'pageTitle'       => 'Compare Eyewear Frames — OPTICAL STOP',
+            'pageTitle'       => 'Compare Eyewear Frames — OptiVista',
+            'metaDescription' => 'Compare up to 4 optical frames side-by-side across price, brand, frame shape, titanium/acetate material, dimensions, and stock at OptiVista.',
+            'canonicalUrl'    => site_url('compare'),
             'compareProducts' => $compareProducts,
             'allProducts'     => $allProducts,
             'selectedIds'     => array_column($compareProducts, 'id'),
@@ -213,8 +278,10 @@ class ProductController extends BaseController
         }
 
         return $this->renderView('customer/products/passport', [
-            'pageTitle' => 'Digital Frame Passport ' . $passport['passport_code'] . ' — OPTICAL STOP',
-            'passport'  => $passport,
+            'pageTitle'    => 'Digital Frame Passport ' . $passport['passport_code'] . ' — OptiVista',
+            'metaRobots'   => 'noindex, follow',
+            'canonicalUrl' => site_url('passport/' . $passport['passport_code']),
+            'passport'     => $passport,
         ]);
     }
 }

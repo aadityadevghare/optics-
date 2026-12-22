@@ -42,8 +42,20 @@
                     <td><?= esc($c['tier_name'] ?? 'Unassigned') ?><br><small class="os-muted"><?= esc((string) ($c['points_balance'] ?? 0)) ?> pts</small></td>
                     <td><?= esc((string) ($c['order_count'] ?? 0)) ?></td>
                     <td><strong><?= esc(format_inr($c['total_spend'] ?? 0, false)) ?></strong></td>
-                    <td><span class="os-badge <?= (int) $c['is_active'] === 1 ? 'os-badge-success' : 'os-badge-danger' ?>"><?= (int) $c['is_active'] === 1 ? 'Active' : 'Inactive' ?></span></td>
-                    <td><a href="<?= site_url('admin/customers/' . $c['id']) ?>" class="os-btn os-btn-outline os-btn-sm">Inspect CRM</a></td>
+                    <td><span class="os-badge <?= (int) $c['is_active'] === 1 ? 'os-badge-success' : 'os-badge-danger' ?>"><?= (int) $c['is_active'] === 1 ? 'Active' : 'Revoked' ?></span></td>
+                    <td>
+                        <div class="os-action-row">
+                            <a href="<?= site_url('admin/customers/' . $c['id']) ?>" class="os-btn os-btn-outline os-btn-sm">Edit / CRM</a>
+                            <form action="<?= site_url('admin/customers/revoke/' . $c['id']) ?>" method="post" class="os-inline-form">
+                                <?= csrf_field() ?>
+                                <button type="submit" class="os-btn os-btn-warn os-btn-sm"><?= (int) $c['is_active'] === 1 ? 'Revoke' : 'Restore Access' ?></button>
+                            </form>
+                            <form action="<?= site_url('admin/customers/delete/' . $c['id']) ?>" method="post" class="os-inline-form">
+                                <?= csrf_field() ?>
+                                <button type="submit" class="os-btn os-btn-danger os-btn-sm">Trash</button>
+                            </form>
+                        </div>
+                    </td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

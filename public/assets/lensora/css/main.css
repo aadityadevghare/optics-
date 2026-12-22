@@ -557,8 +557,104 @@
 }
 
 /* ==========================================================================
-   Shop by Shape Section
+   Shop by Shape Section (Circular Photographic Silhouettes)
    ========================================================================== */
+.shape-row-scroll {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 1.45rem;
+    overflow-x: auto;
+    padding: 0.35rem 0.25rem 0.75rem;
+    scrollbar-width: thin;
+    justify-content: flex-start;
+}
+
+@media (min-width: 1100px) {
+    .shape-row-scroll {
+        justify-content: center;
+    }
+}
+
+.shape-circle-item {
+    flex: 0 0 auto;
+    width: 152px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    transition: transform var(--transition-base);
+}
+
+.shape-circle-disc {
+    width: 144px;
+    height: 144px;
+    border-radius: 50%;
+    background: #f6f6f7;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0;
+    margin-bottom: 12px;
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.shape-circle-disc img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    transition: transform var(--transition-base);
+}
+
+.shape-circle-item:hover .shape-circle-disc {
+    box-shadow: 0 8px 22px rgba(7, 36, 53, 0.09);
+    transform: translateY(-4px);
+}
+
+.shape-circle-item:hover .shape-circle-disc img {
+    transform: scale(1.06);
+}
+
+.shape-card-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--brand-navy);
+    line-height: 1.25;
+}
+
+.shape-card-hint {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.shape-subheading {
+    font-size: 1.28rem;
+    font-weight: 800;
+    color: var(--brand-navy);
+    letter-spacing: -0.015em;
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 767.98px) {
+    .shape-circle-item {
+        width: 112px;
+    }
+    .shape-circle-disc {
+        width: 106px;
+        height: 106px;
+        padding: 8px;
+        margin-bottom: 8px;
+    }
+    .shape-row-scroll {
+        gap: 0.9rem;
+    }
+}
+
 .shape-card {
     display: flex;
     flex-direction: column;
@@ -588,16 +684,6 @@
 .shape-card:hover svg {
     color: var(--brand-teal-dark);
     transform: scale(1.08);
-}
-.shape-card-name {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--brand-navy);
-}
-.shape-card-hint {
-    font-size: 11.5px;
-    color: var(--text-muted);
-    margin-top: 2px;
 }
 
 /* ==========================================================================

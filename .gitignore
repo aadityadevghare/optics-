@@ -119,5 +119,9 @@ vendor/
 !/public/assets/uploads/prescriptions/.gitkeep
 /public/assets/uploads/avatars/*
 !/public/assets/uploads/avatars/.gitkeep
+/public/assets/uploads/staff_photos/*
+!/public/assets/uploads/staff_photos/.gitkeep
 /writable/prescriptions/*
 !/writable/prescriptions/.gitkeep
+/writable/hrms_docs/*
+!/writable/hrms_docs/.gitkeep

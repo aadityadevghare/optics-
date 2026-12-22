@@ -3,16 +3,11 @@
     <div class="container-xl-custom">
         <div class="row g-4 g-lg-5">
             <div class="col-lg-4">
-                <div class="d-flex align-items-center gap-2 mb-3">
-                    <svg width="42" height="24" viewBox="0 0 64 32" fill="none">
-                        <circle cx="17" cy="16" r="11" stroke="#FFFFFF" stroke-width="4.2"/>
-                        <circle cx="47" cy="16" r="11" stroke="#11DAAC" stroke-width="4.2"/>
-                        <path d="M27.5 13 C30 9.5, 34 9.5, 36.5 13" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
-                    </svg>
-                    <span class="fw-extrabold fs-4 text-white" style="letter-spacing:0.06em"><?= esc($store->brandName) ?></span>
+                <div class="mb-3">
+                    <?= view('components/_optivista_logo', ['logoTheme' => 'dark', 'logoMode' => 'full', 'logoUid' => 'lkftr']) ?>
                 </div>
                 <p class="small mb-4" style="max-width:340px;color:rgba(255,255,255,0.72)">
-                    Precision optical craftsmanship meets modern architectural design. Every pair is backed by German-grade lens coatings, <?= (int) $store->returnDays ?>-day hassle-free returns, and a <?= esc($store->warrantyText) ?>.
+                    Precision optical craftsmanship meets modern architectural design. Every pair is backed by German-grade lens coatings, <?= (int) $store->returnDays ?>-day hassle-free returns, and <?= esc($store->warrantyText) ?> coverage.
                 </p>
                 <div class="footer-social d-flex gap-2">
                     <a href="<?= site_url('contact') ?>" aria-label="Instagram"><i class="bi bi-instagram"></i></a>

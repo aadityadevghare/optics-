@@ -83,7 +83,7 @@ final class Phase1FoundationTest extends CIUnitTestCase
     {
         foreach (['error_404', 'error_403', 'error_500', 'error_db', 'session_expired'] as $errorView) {
             $html = view('errors/html/' . $errorView);
-            $this->assertStringContainsString('OPTICAL STOP', $html);
+            $this->assertStringContainsString('OptiVista', $html);
         }
     }
 
@@ -104,7 +104,7 @@ final class Phase1FoundationTest extends CIUnitTestCase
     {
         foreach (['layouts/main', 'layouts/customer_layout', 'layouts/admin_layout', 'layouts/staff_layout'] as $layout) {
             $output = view($layout, ['pageTitle' => 'Test Layout']);
-            $this->assertStringContainsString('OPTICAL STOP', $output);
+            $this->assertStringContainsString('OptiVista', $output);
         }
     }
 }

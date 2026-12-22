@@ -87,16 +87,46 @@
 <section class="os-card os-mt-md">
     <h3>Registered Product Barcodes</h3>
     <table class="os-table os-mt-sm">
-        <thead><tr><th>Barcode</th><th>Type</th><th>SKU</th><th>Product</th><th>Price</th><th>Stock</th></tr></thead>
+        <thead><tr><th>Barcode</th><th>Type</th><th>SKU &amp; Product</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
         <tbody>
             <?php foreach ($barcodes ?? [] as $b): ?>
                 <tr>
                     <td><code><?= esc($b['barcode_value']) ?></code></td>
                     <td><?= esc($b['barcode_type']) ?></td>
-                    <td><?= esc($b['sku']) ?></td>
-                    <td><?= esc($b['product_name']) ?></td>
+                    <td><code><?= esc($b['sku']) ?></code> &bull; <?= esc($b['product_name']) ?></td>
                     <td><?= esc(format_inr($b['selling_price'], false)) ?></td>
                     <td><?= esc((string) $b['stock_qty']) ?></td>
+                    <td><span class="os-badge <?= (int) ($b['is_active'] ?? 1) === 1 ? 'os-badge-success' : 'os-badge-danger' ?>"><?= (int) ($b['is_active'] ?? 1) === 1 ? 'Active' : 'Revoked' ?></span></td>
+                    <td>
+                        <div class="os-action-row">
+                            <details class="os-inline-edit">
+                                <summary class="os-btn os-btn-outline os-btn-sm">Edit</summary>
+                                <form action="<?= site_url('admin/barcodes/update/' . $b['id']) ?>" method="post" class="os-form os-inline-edit-panel">
+                                    <?= csrf_field() ?>
+                                    <input type="text" name="barcode_value" class="os-input" value="<?= esc($b['barcode_value'], 'attr') ?>" required>
+                                    <select name="barcode_type" class="os-input">
+                                        <?php foreach (['CODE128', 'EAN13', 'QR'] as $bt): ?>
+                                            <option value="<?= $bt ?>" <?= $b['barcode_type'] === $bt ? 'selected' : '' ?>><?= $bt ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                    <select name="product_id" class="os-input">
+                                        <?php foreach ($products ?? [] as $pr): ?>
+                                            <option value="<?= esc((string) $pr['id'], 'attr') ?>" <?= (int) $b['product_id'] === (int) $pr['id'] ? 'selected' : '' ?>><?= esc($pr['sku'] . ' — ' . $pr['name']) ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                    <button type="submit" class="os-btn os-btn-primary os-btn-sm">Save</button>
+                                </form>
+                            </details>
+                            <form action="<?= site_url('admin/barcodes/revoke/' . $b['id']) ?>" method="post" class="os-inline-form">
+                                <?= csrf_field() ?>
+                                <button type="submit" class="os-btn os-btn-warn os-btn-sm"><?= (int) ($b['is_active'] ?? 1) === 1 ? 'Revoke' : 'Activate' ?></button>
+                            </form>
+                            <form action="<?= site_url('admin/barcodes/delete/' . $b['id']) ?>" method="post" class="os-inline-form">
+                                <?= csrf_field() ?>
+                                <button type="submit" class="os-btn os-btn-danger os-btn-sm">Trash</button>
+                            </form>
+                        </div>
+                    </td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

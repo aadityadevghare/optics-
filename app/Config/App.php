@@ -39,16 +39,38 @@ class App extends BaseConfig
 
     /**
      * Allowed Hostnames in the Site URL other than the hostname in the baseURL.
-     * If you want to accept multiple Hostnames, set this.
-     *
-     * E.g.,
-     * When your site URL ($baseURL) is 'http://example.com/', and your site
-     * also accepts 'http://media.example.com/' and 'http://accounts.example.com/':
-     *     ['media.example.com', 'accounts.example.com']
      *
      * @var list<string>
      */
-    public array $allowedHostnames = [];
+    public array $allowedHostnames = [
+        'localhost',
+        'localhost:8085',
+        '127.0.0.1',
+        '127.0.0.1:8085',
+        '192.168.1.34',
+        '192.168.1.34:8085',
+    ];
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        if (! is_cli() && ! empty($_SERVER['HTTP_HOST'])) {
+            $rawHost = strtolower(trim((string) ($_SERVER['HTTP_X_FORWARDED_HOST'] ?? $_SERVER['HTTP_HOST'])));
+            $host    = explode(',', $rawHost)[0];
+            $isHttps = (! empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+                || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
+
+            $isLocal  = (bool) preg_match('/^(localhost|127\.0\.0\.1|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3})(:\d{2,5})?$/', $host);
+            $isTunnel = (bool) preg_match('/^([a-z0-9-]+\.)+(lhr\.life|localhost\.run|loca\.lt|trycloudflare\.com|serveo\.net|serveousercontent\.com|pinggy-free\.link|pinggy\.net|pinggy\.link)$/', $host);
+
+            if ($isLocal || $isTunnel) {
+                $scheme        = ($isHttps || $isTunnel) ? 'https' : 'http';
+                $this->baseURL = $scheme . '://' . $host . '/';
+                $this->allowedHostnames[] = $host;
+            }
+        }
+    }
 
     /**
      * --------------------------------------------------------------------------

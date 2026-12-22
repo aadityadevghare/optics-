@@ -268,6 +268,53 @@ class StoreModel extends Model
     }
 
     /**
+     * FUNCTION: getFlagshipStores()
+     *
+     * PURPOSE:
+     * Returns the 4 featured flagship Optical Stop studio locations ordered for
+     * the visual boutique card showcase on `/stores`.
+     *
+     * WHY IT IS REQUIRED:
+     * Keeps flagship boutique card presentation independent of area/pincode filter
+     * queries while linking directly to real `store_locations` booking records.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function getFlagshipStores(): array
+    {
+        $this->ensureDefaultStores();
+
+        $slugOrder = [
+            'indiranagar-flagship',
+            'hyderabad-jubilee-hills',
+            'mumbai-bandra-studio',
+            'delhi-connaught-place',
+        ];
+
+        $rows = $this->where('is_active', 1)
+            ->whereIn('slug', $slugOrder)
+            ->findAll();
+
+        $bySlug = [];
+        foreach ($rows as $row) {
+            $bySlug[(string) ($row['slug'] ?? '')] = $row;
+        }
+
+        $ordered = [];
+        foreach ($slugOrder as $slug) {
+            if (isset($bySlug[$slug])) {
+                $ordered[] = $bySlug[$slug];
+            }
+        }
+
+        if (count($ordered) < 4) {
+            return $this->where('is_active', 1)->orderBy('id', 'ASC')->findAll(4);
+        }
+
+        return $ordered;
+    }
+
+    /**
      * FUNCTION: bookAppointment()
      *
      * PURPOSE:

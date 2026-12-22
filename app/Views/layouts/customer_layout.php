@@ -16,7 +16,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= esc($pageTitle ?? 'Customer Panel — OPTICAL STOP') ?></title>
+    <title><?= esc($pageTitle ?? 'Customer Panel — OptiVista') ?></title>
+    <meta name="author" content="AADITYA DEVGHARE, SONAL TRIPATHI">
+    <meta name="ideation" content="DRISHYA SOLUTION">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml" href="<?= base_url('assets/images/optivista-icon.svg') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/main.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/customer.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/dashboard.css') ?>">
@@ -28,11 +32,7 @@
         <aside class="os-sidebar os-sidebar-customer" aria-label="Customer Navigation">
             <div class="os-sidebar-brand">
                 <a href="<?= site_url('/') ?>" class="os-brand">
-                    <span class="os-brand-mark" aria-hidden="true">OO</span>
-                    <span class="os-brand-text">
-                        <strong>OPTICAL STOP</strong>
-                        <small>Customer Account</small>
-                    </span>
+                    <?= view('components/_optivista_logo', ['logoTheme' => 'light', 'logoMode' => 'badge', 'logoSub' => 'Customer Account', 'logoUid' => 'custlay']) ?>
                 </a>
             </div>
 

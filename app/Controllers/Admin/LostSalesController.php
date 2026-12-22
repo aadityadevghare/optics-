@@ -123,4 +123,30 @@ class LostSalesController extends BaseController
 
         return redirect()->to(site_url('admin/lost-sales'));
     }
+
+    /**
+     * FUNCTION: deleteEnquiry()
+     *
+     * PURPOSE:
+     * Removes a walk-in enquiry and its associated follow-up/lost-sale rows.
+     */
+    public function deleteEnquiry(int $enquiryId): RedirectResponse
+    {
+        $ok = $this->lostSalesModel->deleteEnquiry($enquiryId);
+        if ($ok) {
+            (new AuditLogModel())->logEvent(
+                (int) $this->session->get('user_id'),
+                'enquiry_deleted',
+                'customer_enquiry',
+                $enquiryId,
+                'Deleted customer enquiry #' . $enquiryId,
+                $this->request->getIPAddress(),
+                $this->request->getUserAgent()->getAgentString()
+            );
+        }
+
+        $this->setFlash($ok ? 'info' : 'error', $ok ? 'Enquiry trashed.' : 'Enquiry not found.');
+
+        return redirect()->to(site_url('admin/lost-sales'));
+    }
 }

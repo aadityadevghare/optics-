@@ -130,6 +130,74 @@
 .lk-hero-overlay {
     padding-bottom: 40px;
 }
+
+@media (max-width: 991px) {
+    .lk-hero-slide {
+        height: auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        background: #071923;
+    }
+    .lk-hero-motion-layer {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        min-height: 210px;
+        max-height: 360px;
+    }
+    .lk-hero-slide .lk-cam-img,
+    .carousel-item.active .lk-hero-slide img {
+        animation: none !important;
+        transform: none !important;
+        object-fit: cover;
+        object-position: center 22%;
+    }
+    .lk-hero-overlay {
+        position: relative;
+        inset: auto;
+        background: linear-gradient(180deg, #071923 0%, #0b2b3c 100%);
+        padding: 1.25rem 0 3.1rem;
+        display: block;
+    }
+    .lk-hero-giant {
+        font-size: clamp(28px, 7.8vw, 46px);
+        letter-spacing: 0.14em;
+        margin-bottom: 6px;
+    }
+    .lk-hero-sub-italic {
+        font-size: clamp(13px, 3.5vw, 17px);
+        margin-bottom: 16px;
+    }
+    .lk-hero-pill-btn {
+        padding: 9px 22px;
+        font-size: 14px;
+    }
+    .lk-hero .carousel-control-prev,
+    .lk-hero .carousel-control-next {
+        top: 0;
+        bottom: auto;
+        height: clamp(210px, 56.25vw, 360px);
+        width: 44px;
+    }
+    .lk-hero .carousel-indicators {
+        bottom: 14px;
+        left: 16px;
+        right: auto;
+        margin: 0;
+        justify-content: flex-start;
+    }
+    .lk-cinema-controls {
+        right: 14px;
+        bottom: 10px;
+    }
+    .lk-hero-counter,
+    .lk-cinema-pill {
+        padding: 5px 10px;
+        font-size: 10.5px;
+    }
+}
 .lk-cinema-pill {
     display: inline-flex;
     align-items: center;

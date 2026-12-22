@@ -71,14 +71,52 @@
     <section class="os-card">
         <h3>Active &amp; Scheduled Coupons</h3>
         <table class="os-table os-mt-sm">
-            <thead><tr><th>Code</th><th>Offer</th><th>Usage</th><th>Valid Until</th></tr></thead>
+            <thead><tr><th>Code</th><th>Offer</th><th>Usage &amp; Status</th><th>Valid Until</th><th>Actions</th></tr></thead>
             <tbody>
                 <?php foreach ($coupons ?? [] as $c): ?>
                     <tr>
                         <td><code><?= esc($c['code']) ?></code></td>
                         <td><?= esc($c['title']) ?><br><small class="os-muted"><?= $c['discount_type'] === 'percent' ? esc((string) $c['discount_value']) . '%' : esc(format_inr($c['discount_value'], false)) ?> off</small></td>
-                        <td><?= esc((string) $c['times_used']) ?> / <?= esc((string) $c['usage_limit']) ?></td>
+                        <td>
+                            <?= esc((string) $c['times_used']) ?> / <?= esc((string) $c['usage_limit']) ?><br>
+                            <span class="os-badge <?= (int) ($c['is_active'] ?? 1) === 1 ? 'os-badge-success' : 'os-badge-danger' ?>"><?= (int) ($c['is_active'] ?? 1) === 1 ? 'Active' : 'Revoked' ?></span>
+                        </td>
                         <td><?= esc($c['valid_until']) ?></td>
+                        <td>
+                            <div class="os-action-row">
+                                <details class="os-inline-edit">
+                                    <summary class="os-btn os-btn-outline os-btn-sm">Edit</summary>
+                                    <form action="<?= site_url('admin/membership/coupon/update/' . $c['id']) ?>" method="post" class="os-form os-inline-edit-panel">
+                                        <?= csrf_field() ?>
+                                        <input type="text" name="title" class="os-input" value="<?= esc($c['title'], 'attr') ?>" required>
+                                        <div class="os-card-grid os-grid-2">
+                                            <select name="discount_type" class="os-input">
+                                                <option value="percent" <?= $c['discount_type'] === 'percent' ? 'selected' : '' ?>>Percent (%)</option>
+                                                <option value="fixed" <?= $c['discount_type'] === 'fixed' ? 'selected' : '' ?>>Fixed (₹)</option>
+                                            </select>
+                                            <input type="number" step="0.01" name="discount_value" class="os-input" value="<?= esc((string) $c['discount_value'], 'attr') ?>" required>
+                                        </div>
+                                        <div class="os-card-grid os-grid-2">
+                                            <input type="number" step="0.01" name="min_order_amount" class="os-input" value="<?= esc((string) $c['min_order_amount'], 'attr') ?>" required>
+                                            <input type="number" name="usage_limit" class="os-input" value="<?= esc((string) $c['usage_limit'], 'attr') ?>" required>
+                                        </div>
+                                        <div class="os-card-grid os-grid-2">
+                                            <input type="date" name="valid_from" class="os-input" value="<?= esc($c['valid_from'], 'attr') ?>" required>
+                                            <input type="date" name="valid_until" class="os-input" value="<?= esc($c['valid_until'], 'attr') ?>" required>
+                                        </div>
+                                        <button type="submit" class="os-btn os-btn-primary os-btn-sm">Save Coupon</button>
+                                    </form>
+                                </details>
+                                <form action="<?= site_url('admin/membership/coupon/revoke/' . $c['id']) ?>" method="post" class="os-inline-form">
+                                    <?= csrf_field() ?>
+                                    <button type="submit" class="os-btn os-btn-warn os-btn-sm"><?= (int) ($c['is_active'] ?? 1) === 1 ? 'Revoke' : 'Activate' ?></button>
+                                </form>
+                                <form action="<?= site_url('admin/membership/coupon/delete/' . $c['id']) ?>" method="post" class="os-inline-form">
+                                    <?= csrf_field() ?>
+                                    <button type="submit" class="os-btn os-btn-danger os-btn-sm">Trash</button>
+                                </form>
+                            </div>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
@@ -131,13 +169,19 @@
                                 <?php endif; ?>
                             </td>
                             <td>
-                                <?php if ($rf['status'] !== 'completed'): ?>
-                                    <form action="<?= site_url('admin/membership/referral/complete/' . $rf['id']) ?>" method="post">
-                                        <?= csrf_field() ?>
-                                        <button type="submit" class="os-btn os-btn-outline os-btn-sm">Approve &amp; Award Pts</button>
-                                    </form>
+                                <?php if ($rf['status'] !== 'completed' && $rf['status'] !== 'revoked'): ?>
+                                    <div class="os-action-row">
+                                        <form action="<?= site_url('admin/membership/referral/complete/' . $rf['id']) ?>" method="post" class="os-inline-form">
+                                            <?= csrf_field() ?>
+                                            <button type="submit" class="os-btn os-btn-outline os-btn-sm">Approve &amp; Award Pts</button>
+                                        </form>
+                                        <form action="<?= site_url('admin/membership/referral/revoke/' . $rf['id']) ?>" method="post" class="os-inline-form">
+                                            <?= csrf_field() ?>
+                                            <button type="submit" class="os-btn os-btn-warn os-btn-sm">Revoke</button>
+                                        </form>
+                                    </div>
                                 <?php else: ?>
-                                    <small class="os-muted">Awarded</small>
+                                    <small class="os-muted"><?= $rf['status'] === 'revoked' ? 'Revoked' : 'Awarded' ?></small>
                                 <?php endif; ?>
                             </td>
                         </tr>

@@ -86,14 +86,31 @@ $errors = session()->getFlashdata('errors') ?? [];
                     <td><code><?= esc($faq['keywords']) ?></code></td>
                     <td><span class="os-badge <?= (int) $faq['is_active'] === 1 ? 'os-badge-success' : 'os-badge-danger' ?>"><?= (int) $faq['is_active'] === 1 ? 'Active' : 'Disabled' ?></span></td>
                     <td>
-                        <form action="<?= site_url('admin/chatbot/faq/toggle/' . $faq['id']) ?>" method="post" class="os-inline-form">
-                            <?= csrf_field() ?>
-                            <button type="submit" class="os-btn os-btn-outline os-btn-sm"><?= (int) $faq['is_active'] === 1 ? 'Disable' : 'Enable' ?></button>
-                        </form>
-                        <form action="<?= site_url('admin/chatbot/faq/delete/' . $faq['id']) ?>" method="post" class="os-inline-form">
-                            <?= csrf_field() ?>
-                            <button type="submit" class="os-btn os-btn-outline os-btn-sm">Delete</button>
-                        </form>
+                        <div class="os-action-row">
+                            <details class="os-inline-edit">
+                                <summary class="os-btn os-btn-outline os-btn-sm">Edit</summary>
+                                <form action="<?= site_url('admin/chatbot/faq/update/' . $faq['id']) ?>" method="post" class="os-form os-inline-edit-panel">
+                                    <?= csrf_field() ?>
+                                    <select name="category" class="os-input">
+                                        <?php foreach (['store_info', 'product_info', 'membership', 'offers', 'delivery', 'policies', 'navigation', 'services'] as $cat): ?>
+                                            <option value="<?= $cat ?>" <?= $faq['category'] === $cat ? 'selected' : '' ?>><?= esc(ucwords(str_replace('_', ' ', $cat))) ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                    <input type="text" name="question" class="os-input" value="<?= esc($faq['question'], 'attr') ?>" required>
+                                    <input type="text" name="keywords" class="os-input" value="<?= esc($faq['keywords'], 'attr') ?>" required>
+                                    <textarea name="answer" rows="3" class="os-input" required><?= esc($faq['answer']) ?></textarea>
+                                    <button type="submit" class="os-btn os-btn-primary os-btn-sm">Save FAQ</button>
+                                </form>
+                            </details>
+                            <form action="<?= site_url('admin/chatbot/faq/toggle/' . $faq['id']) ?>" method="post" class="os-inline-form">
+                                <?= csrf_field() ?>
+                                <button type="submit" class="os-btn os-btn-warn os-btn-sm"><?= (int) $faq['is_active'] === 1 ? 'Revoke' : 'Enable' ?></button>
+                            </form>
+                            <form action="<?= site_url('admin/chatbot/faq/delete/' . $faq['id']) ?>" method="post" class="os-inline-form">
+                                <?= csrf_field() ?>
+                                <button type="submit" class="os-btn os-btn-danger os-btn-sm">Trash</button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
             <?php endforeach; ?>

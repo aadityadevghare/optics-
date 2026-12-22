@@ -7,8 +7,9 @@
     <meta name="csrf-name" content="<?= esc(csrf_token()) ?>">
     <meta name="csrf-hash" content="<?= esc(csrf_hash()) ?>">
     <?php $store = $storeConfig ?? config('Store'); ?>
-    <title><?= esc($pageTitle ?? ($store->brandName . ' — Premium Eyewear & Optical Care')) ?></title>
-    <meta name="description" content="Discover handcrafted eyeglasses, UV400 polarized sunglasses, blue-light computer glasses, kids frames, and free digital eye tests.">
+    <title><?= esc($pageTitle ?? ($store->brandName . ' — ' . $store->tagline)) ?></title>
+    <link rel="icon" type="image/svg+xml" href="<?= base_url('assets/images/optivista-icon.svg') ?>">
+    <?= $this->include('components/_seo_head') ?>
 
     <!-- Google Fonts: Plus Jakarta Sans + Playfair Display -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

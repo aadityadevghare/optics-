@@ -356,6 +356,186 @@ class ProductController extends BaseController
     }
 
     /**
+     * FUNCTION: updateBrand()
+     *
+     * PURPOSE:
+     * Updates an existing eyewear brand from the Admin Catalog management table.
+     */
+    public function updateBrand(int $brandId): RedirectResponse
+    {
+        if (! $this->validate(['name' => 'required|min_length[2]|max_length[80]'])) {
+            return redirect()->back()->with('errors', $this->validator->getErrors());
+        }
+
+        $name = trim((string) $this->request->getPost('name'));
+        $this->productModel->updateBrand($brandId, [
+            'name'        => $name,
+            'country'     => trim((string) $this->request->getPost('country')),
+            'description' => trim((string) $this->request->getPost('description')),
+        ]);
+
+        (new AuditLogModel())->logEvent(
+            (int) $this->session->get('user_id'),
+            'brand_updated',
+            'brand',
+            $brandId,
+            'Updated brand ' . $name,
+            $this->request->getIPAddress(),
+            $this->request->getUserAgent()->getAgentString()
+        );
+
+        $this->setFlash('success', 'Brand "' . $name . '" updated.');
+
+        return redirect()->to(site_url('admin/products'));
+    }
+
+    /**
+     * FUNCTION: revokeBrand()
+     *
+     * PURPOSE:
+     * Revokes or re-activates a brand's storefront availability.
+     */
+    public function revokeBrand(int $brandId): RedirectResponse
+    {
+        $next = $this->productModel->toggleBrandActive($brandId);
+        if ($next === null) {
+            $this->setFlash('error', 'Brand not found.');
+
+            return redirect()->to(site_url('admin/products'));
+        }
+
+        (new AuditLogModel())->logEvent(
+            (int) $this->session->get('user_id'),
+            $next === 1 ? 'brand_activated' : 'brand_revoked',
+            'brand',
+            $brandId,
+            'Set brand active=' . $next,
+            $this->request->getIPAddress(),
+            $this->request->getUserAgent()->getAgentString()
+        );
+
+        $this->setFlash('info', $next === 1 ? 'Brand activated.' : 'Brand revoked (hidden from storefront).');
+
+        return redirect()->to(site_url('admin/products'));
+    }
+
+    /**
+     * FUNCTION: deleteBrand()
+     *
+     * PURPOSE:
+     * Moves a brand to Trash (`deleted_at`) if no active products reference it.
+     */
+    public function deleteBrand(int $brandId): RedirectResponse
+    {
+        $res = $this->productModel->deleteBrand($brandId);
+        if ($res['ok']) {
+            (new AuditLogModel())->logEvent(
+                (int) $this->session->get('user_id'),
+                'brand_trashed',
+                'brand',
+                $brandId,
+                $res['message'],
+                $this->request->getIPAddress(),
+                $this->request->getUserAgent()->getAgentString()
+            );
+        }
+
+        $this->setFlash($res['ok'] ? 'info' : 'error', $res['message']);
+
+        return redirect()->to(site_url('admin/products'));
+    }
+
+    /**
+     * FUNCTION: updateCategory()
+     *
+     * PURPOSE:
+     * Updates an existing category's name, order, and description.
+     */
+    public function updateCategory(int $categoryId): RedirectResponse
+    {
+        if (! $this->validate(['name' => 'required|min_length[2]|max_length[80]'])) {
+            return redirect()->back()->with('errors', $this->validator->getErrors());
+        }
+
+        $name = trim((string) $this->request->getPost('name'));
+        $this->productModel->updateCategory($categoryId, [
+            'name'          => $name,
+            'description'   => trim((string) $this->request->getPost('description')),
+            'display_order' => (int) ($this->request->getPost('display_order') ?: 10),
+        ]);
+
+        (new AuditLogModel())->logEvent(
+            (int) $this->session->get('user_id'),
+            'category_updated',
+            'category',
+            $categoryId,
+            'Updated category ' . $name,
+            $this->request->getIPAddress(),
+            $this->request->getUserAgent()->getAgentString()
+        );
+
+        $this->setFlash('success', 'Category "' . $name . '" updated.');
+
+        return redirect()->to(site_url('admin/products'));
+    }
+
+    /**
+     * FUNCTION: revokeCategory()
+     *
+     * PURPOSE:
+     * Revokes or re-activates a category's storefront availability.
+     */
+    public function revokeCategory(int $categoryId): RedirectResponse
+    {
+        $next = $this->productModel->toggleCategoryActive($categoryId);
+        if ($next === null) {
+            $this->setFlash('error', 'Category not found.');
+
+            return redirect()->to(site_url('admin/products'));
+        }
+
+        (new AuditLogModel())->logEvent(
+            (int) $this->session->get('user_id'),
+            $next === 1 ? 'category_activated' : 'category_revoked',
+            'category',
+            $categoryId,
+            'Set category active=' . $next,
+            $this->request->getIPAddress(),
+            $this->request->getUserAgent()->getAgentString()
+        );
+
+        $this->setFlash('info', $next === 1 ? 'Category activated.' : 'Category revoked (hidden from storefront).');
+
+        return redirect()->to(site_url('admin/products'));
+    }
+
+    /**
+     * FUNCTION: deleteCategory()
+     *
+     * PURPOSE:
+     * Moves a category to Trash (`deleted_at`) if no active products reference it.
+     */
+    public function deleteCategory(int $categoryId): RedirectResponse
+    {
+        $res = $this->productModel->deleteCategory($categoryId);
+        if ($res['ok']) {
+            (new AuditLogModel())->logEvent(
+                (int) $this->session->get('user_id'),
+                'category_trashed',
+                'category',
+                $categoryId,
+                $res['message'],
+                $this->request->getIPAddress(),
+                $this->request->getUserAgent()->getAgentString()
+            );
+        }
+
+        $this->setFlash($res['ok'] ? 'info' : 'error', $res['message']);
+
+        return redirect()->to(site_url('admin/products'));
+    }
+
+    /**
      * @return array<string, mixed>
      */
     private function extractProductPayload(): array

@@ -234,4 +234,108 @@ class MembershipController extends BaseController
 
         return redirect()->to(site_url('admin/membership'));
     }
+
+    /**
+     * FUNCTION: updateCoupon()
+     *
+     * PURPOSE:
+     * Updates an existing promotional coupon's terms and validity dates.
+     */
+    public function updateCoupon(int $couponId): RedirectResponse
+    {
+        $rules = [
+            'title'            => 'required|min_length[3]|max_length[120]',
+            'discount_type'    => 'required|in_list[percent,fixed]',
+            'discount_value'   => 'required|decimal|greater_than[0]',
+            'min_order_amount' => 'required|decimal|greater_than_equal_to[0]',
+            'usage_limit'      => 'required|is_natural_no_zero',
+            'valid_from'       => 'required|valid_date[Y-m-d]',
+            'valid_until'      => 'required|valid_date[Y-m-d]',
+        ];
+
+        if (! $this->validate($rules)) {
+            return redirect()->back()->with('errors', $this->validator->getErrors());
+        }
+
+        $this->membershipModel->updateCoupon($couponId, [
+            'title'            => trim((string) $this->request->getPost('title')),
+            'discount_type'    => $this->request->getPost('discount_type'),
+            'discount_value'   => $this->request->getPost('discount_value'),
+            'min_order_amount' => $this->request->getPost('min_order_amount'),
+            'usage_limit'      => $this->request->getPost('usage_limit'),
+            'valid_from'       => $this->request->getPost('valid_from'),
+            'valid_until'      => $this->request->getPost('valid_until'),
+        ]);
+
+        $this->setFlash('success', 'Coupon updated.');
+
+        return redirect()->to(site_url('admin/membership'));
+    }
+
+    /**
+     * FUNCTION: revokeCoupon()
+     *
+     * PURPOSE:
+     * Revokes or re-activates a promotional coupon immediately.
+     */
+    public function revokeCoupon(int $couponId): RedirectResponse
+    {
+        $next = $this->membershipModel->toggleCouponActive($couponId);
+        if ($next === null) {
+            $this->setFlash('error', 'Coupon not found.');
+
+            return redirect()->to(site_url('admin/membership'));
+        }
+
+        (new AuditLogModel())->logEvent(
+            (int) $this->session->get('user_id'),
+            $next === 1 ? 'coupon_activated' : 'coupon_revoked',
+            'coupon',
+            $couponId,
+            'Set coupon active=' . $next,
+            $this->request->getIPAddress(),
+            $this->request->getUserAgent()->getAgentString()
+        );
+
+        $this->setFlash('info', $next === 1 ? 'Coupon re-activated.' : 'Coupon revoked.');
+
+        return redirect()->to(site_url('admin/membership'));
+    }
+
+    /**
+     * FUNCTION: deleteCoupon()
+     *
+     * PURPOSE:
+     * Moves a promotional coupon to the Trash Bin (`deleted_at`).
+     */
+    public function deleteCoupon(int $couponId): RedirectResponse
+    {
+        $this->membershipModel->deleteCoupon($couponId);
+        (new AuditLogModel())->logEvent(
+            (int) $this->session->get('user_id'),
+            'coupon_trashed',
+            'coupon',
+            $couponId,
+            'Moved coupon #' . $couponId . ' to Trash Bin',
+            $this->request->getIPAddress(),
+            $this->request->getUserAgent()->getAgentString()
+        );
+        $this->setFlash('info', 'Coupon moved to Trash.');
+
+        return redirect()->to(site_url('admin/membership'));
+    }
+
+    /**
+     * FUNCTION: revokeReferral()
+     *
+     * PURPOSE:
+     * Revokes/cancels a pending referral invitation before points are credited.
+     */
+    public function revokeReferral(int $referralId): RedirectResponse
+    {
+        $ok = $this->membershipModel->revokeReferral($referralId);
+        $this->setFlash($ok ? 'info' : 'error', $ok ? 'Referral invite revoked.' : 'Completed referrals cannot be revoked.');
+
+        return redirect()->to(site_url('admin/membership'));
+    }
 }

@@ -66,14 +66,35 @@ class ChatbotController extends BaseController
         }
 
         $userId = $this->isLoggedIn() ? (int) $this->session->get('user_id') : null;
+        $faqs   = $this->chatbotModel->where('is_active', 1)->orderBy('sort_order', 'ASC')->findAll(6);
+
+        $faqEntities = [];
+        foreach ($faqs as $faq) {
+            $q = trim(strip_tags((string) ($faq['question'] ?? '')));
+            $a = str_replace('Optical Stop', 'OptiVista', trim(strip_tags((string) ($faq['answer'] ?? ''))));
+            if ($q !== '' && $a !== '') {
+                $faqEntities[] = [
+                    '@type'          => 'Question',
+                    'name'           => $q,
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a],
+                ];
+            }
+        }
 
         return $this->renderView('chatbot/index', [
-            'pageTitle'          => 'Optical Assistant Chatbot — OPTICAL STOP',
+            'pageTitle'          => 'OptiVista Optical Assistant & FAQs — Support Chatbot',
+            'metaDescription'    => 'Ask the multilingual OptiVista Optical Assistant about eyeglasses, lens coatings, frame care, loyalty rewards, warranties, or store timings.',
+            'canonicalUrl'       => site_url('chatbot'),
+            'jsonLdSchemas'      => ! empty($faqEntities) ? [[
+                '@context'   => 'https://schema.org',
+                '@type'      => 'FAQPage',
+                'mainEntity' => $faqEntities,
+            ]] : [],
             'conversation'       => $conv,
             'messages'           => $this->chatbotModel->getMessages((int) $conv['id']),
             'savedConversations' => $this->chatbotModel->getSavedConversations($sessionTokens, $userId, 10),
             'liveAiActive'       => $this->chatbotModel->isLiveAiConfigured(),
-            'faqs'               => $this->chatbotModel->where('is_active', 1)->orderBy('sort_order', 'ASC')->findAll(6),
+            'faqs'               => $faqs,
         ]);
     }
 

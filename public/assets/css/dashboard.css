@@ -119,3 +119,102 @@
     background: linear-gradient(90deg, #0a344a 0%, #146288 100%);
     border-radius: 999px;
 }
+
+/* HRMS Executive Cards, Avatars & Printable Slips */
+.os-kpi-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.os-kpi-value {
+    font-family: var(--os-display-font);
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--os-navy);
+    line-height: 1.15;
+}
+
+.os-mini-stat {
+    background: #f4f8fb;
+    border: 1px solid #dbe6f0;
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.os-mini-stat strong {
+    font-size: 1.05rem;
+    color: var(--os-navy);
+}
+
+.os-hrms-person {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.os-hrms-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #cde1ee;
+    flex-shrink: 0;
+}
+
+.os-hrms-avatar-fallback {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0a344a 0%, #165e82 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.os-hrms-avatar-lg {
+    width: 74px;
+    height: 74px;
+    border-radius: 18px;
+    object-fit: cover;
+    border: 2px solid #cde1ee;
+    flex-shrink: 0;
+}
+
+.os-hrms-avatar-lg-fallback {
+    width: 74px;
+    height: 74px;
+    border-radius: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0a344a 0%, #165e82 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.45rem;
+    flex-shrink: 0;
+}
+
+@media print {
+    .os-sidebar,
+    .os-panel-topbar,
+    .os-no-print {
+        display: none !important;
+    }
+
+    .os-panel-shell {
+        display: block !important;
+        background: #ffffff !important;
+    }
+
+    .os-panel-content {
+        padding: 0 !important;
+    }
+}

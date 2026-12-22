@@ -1,2 +1,23 @@
 User-agent: *
-Disallow: 
+Allow: /
+Allow: /shop
+Allow: /stores
+Allow: /compare
+Allow: /about
+Allow: /contact
+Allow: /chatbot
+Allow: /product/
+Allow: /sitemap.xml
+Allow: /llms.txt
+
+Disallow: /admin/
+Disallow: /staff/
+Disallow: /customer/
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password/
+Disallow: /verify-email/
+Disallow: /system-health
+
+Sitemap: /sitemap.xml

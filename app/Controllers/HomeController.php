@@ -25,6 +25,7 @@
 namespace App\Controllers;
 
 use App\Models\CategoryModel;
+use App\Models\ChatbotModel;
 use App\Models\ProductModel;
 use App\Models\StoreModel;
 use CodeIgniter\CodeIgniter;
@@ -59,15 +60,99 @@ class HomeController extends BaseController
             $stores = [];
         }
 
+        $aeoFaqs = [];
+        try {
+            $aeoFaqs = (new ChatbotModel())
+                ->where('is_active', 1)
+                ->orderBy('sort_order', 'ASC')
+                ->findAll(6);
+        } catch (Throwable $e) {
+            $aeoFaqs = [];
+        }
+
+        $storeCfg = config('Store');
+
+        $faqEntities = [];
+        foreach ($aeoFaqs as $faq) {
+            $q = trim(strip_tags((string) ($faq['question'] ?? '')));
+            $a = str_replace('Optical Stop', $storeCfg->brandName, trim(strip_tags((string) ($faq['answer'] ?? ''))));
+            if ($q !== '' && $a !== '') {
+                $faqEntities[] = [
+                    '@type'          => 'Question',
+                    'name'           => $q,
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text'  => $a,
+                    ],
+                ];
+            }
+        }
+
+        $schemas = [
+            [
+                '@context'    => 'https://schema.org',
+                '@type'       => 'OpticalBusiness',
+                'name'        => $storeCfg->brandName,
+                'slogan'      => $storeCfg->tagline,
+                'url'         => site_url('/'),
+                'logo'        => base_url('assets/images/optivista-icon.svg'),
+                'image'       => base_url('assets/lensora/images/hero-eyeglasses.jpg'),
+                'telephone'   => $storeCfg->phone,
+                'email'       => $storeCfg->email,
+                'priceRange'  => '₹₹',
+                'address'     => [
+                    '@type'           => 'PostalAddress',
+                    'streetAddress'   => $storeCfg->address,
+                    'addressCountry'  => 'IN',
+                ],
+            ],
+            [
+                '@context'        => 'https://schema.org',
+                '@type'           => 'WebSite',
+                'name'            => $storeCfg->brandName,
+                'url'             => site_url('/'),
+                'author'          => [
+                    ['@type' => 'Person', 'name' => 'AADITYA DEVGHARE'],
+                    ['@type' => 'Person', 'name' => 'SONAL TRIPATHI'],
+                ],
+                'creator'         => [
+                    '@type' => 'Organization',
+                    'name'  => $storeCfg->ideation,
+                ],
+                'publisher'       => [
+                    '@type' => 'Organization',
+                    'name'  => $storeCfg->ideation,
+                ],
+                'potentialAction' => [
+                    '@type'       => 'SearchAction',
+                    'target'      => site_url('shop') . '?q={search_term_string}',
+                    'query-input' => 'required name=search_term_string',
+                ],
+            ],
+        ];
+
+        if (! empty($faqEntities)) {
+            $schemas[] = [
+                '@context'   => 'https://schema.org',
+                '@type'      => 'FAQPage',
+                'mainEntity' => $faqEntities,
+            ];
+        }
+
         return $this->renderView('home/index', [
-            'pageTitle'   => 'OPTICAL STOP — Smart Optical Retail & Eyewear Platform',
-            'categories'  => $categoryModel->getActiveWithProductCounts(),
-            'brands'      => $productModel->getActiveBrandsWithCounts(),
-            'shapeCounts' => $productModel->getShapeCounts(),
-            'featured'    => $productModel->getHomepageSection('is_featured', 12),
-            'bestSellers' => $productModel->getHomepageSection('is_best_seller', 12),
-            'newArrivals' => $productModel->getHomepageSection('is_new_arrival', 12),
-            'stores'      => $stores,
+            'pageTitle'       => $storeCfg->brandName . ' — Eyeglasses, Sunglasses & Optical Care | ' . $storeCfg->tagline,
+            'metaDescription' => $storeCfg->brandName . ' (' . $storeCfg->tagline . '): Shop spectacles, polarized sunglasses, contact lenses, 3D try-on & book free digital eye tests across ' . (count($stores) ?: 16) . '+ studios.',
+            'canonicalUrl'    => site_url('/'),
+            'metaImage'       => base_url('assets/lensora/images/hero-eyeglasses.jpg'),
+            'jsonLdSchemas'   => $schemas,
+            'aeoFaqs'         => $aeoFaqs,
+            'categories'      => $categoryModel->getActiveWithProductCounts(),
+            'brands'          => $productModel->getActiveBrandsWithCounts(),
+            'shapeCounts'     => $productModel->getShapeCounts(),
+            'featured'        => $productModel->getHomepageSection('is_featured', 12),
+            'bestSellers'     => $productModel->getHomepageSection('is_best_seller', 12),
+            'newArrivals'     => $productModel->getHomepageSection('is_new_arrival', 12),
+            'stores'          => $stores,
         ]);
     }
 
@@ -84,7 +169,16 @@ class HomeController extends BaseController
     public function about(): string
     {
         return $this->renderView('home/about', [
-            'pageTitle' => 'About Us — OPTICAL STOP',
+            'pageTitle'       => 'About Us — OptiVista',
+            'metaDescription' => 'Learn about OptiVista optical craftsmanship, Style DNA frame discovery, Digital Frame Passports, and clinical optometrist privacy commitments.',
+            'canonicalUrl'    => site_url('about'),
+            'jsonLdSchemas'   => [[
+                '@context'    => 'https://schema.org',
+                '@type'       => 'AboutPage',
+                'name'        => 'About OptiVista',
+                'url'         => site_url('about'),
+                'description' => 'Precision eyewear retail, optometrist eye exams, and unified optical studio operations.',
+            ]],
         ]);
     }
 
@@ -99,8 +193,20 @@ class HomeController extends BaseController
      */
     public function contact(): string
     {
+        $storeCfg = config('Store');
+
         return $this->renderView('home/contact', [
-            'pageTitle' => 'Contact & Store Visit — OPTICAL STOP',
+            'pageTitle'       => 'Contact & Store Visit — OptiVista',
+            'metaDescription' => 'Visit OptiVista retail studios or reach our optical care team on WhatsApp (+91 9808393393), phone (' . $storeCfg->phone . '), or live Optical Assistant.',
+            'canonicalUrl'    => site_url('contact'),
+            'jsonLdSchemas'   => [[
+                '@context'  => 'https://schema.org',
+                '@type'     => 'ContactPage',
+                'name'      => 'Contact OptiVista',
+                'url'       => site_url('contact'),
+                'telephone' => $storeCfg->phone,
+                'email'     => $storeCfg->email,
+            ]],
         ]);
     }
 
@@ -167,9 +273,11 @@ class HomeController extends BaseController
         ];
 
         return $this->renderView('home/health', [
-            'pageTitle' => 'System Health Check — OPTICAL STOP',
-            'checks'    => $checks,
-            'allPassed' => ! in_array(false, array_column($checks, 'ok'), true),
+            'pageTitle'       => 'System Health Check — OptiVista',
+            'metaDescription' => 'Internal runtime and database diagnostics for OptiVista.',
+            'metaRobots'      => 'noindex, nofollow',
+            'checks'          => $checks,
+            'allPassed'       => ! in_array(false, array_column($checks, 'ok'), true),
         ]);
     }
 }

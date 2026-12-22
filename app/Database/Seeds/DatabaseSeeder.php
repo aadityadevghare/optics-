@@ -47,5 +47,6 @@ class DatabaseSeeder extends Seeder
         $this->call(AutomationPhase7Seeder::class);
         $this->call(CustomerFeaturesPhase8Seeder::class);
         $this->call(ChatbotPhase9Seeder::class);
+        $this->call(HrmsSeeder::class);
     }
 }

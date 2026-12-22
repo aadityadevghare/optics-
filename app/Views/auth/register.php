@@ -19,7 +19,7 @@ $errors = session()->getFlashdata('errors') ?? [];
     <div class="os-container os-auth-wrapper">
         <div class="os-card os-auth-card os-auth-card-wide">
             <span class="os-eyebrow">New Customer Onboarding</span>
-            <h1>Create Your Optical Stop Account</h1>
+            <h1>Create Your OptiVista Account</h1>
             <p class="os-muted">Track prescriptions safely, save favourite frames, earn loyalty rewards, and manage repairs.</p>
 
             <form action="<?= site_url('register') ?>" method="post" class="os-form os-mt-md" novalidate>

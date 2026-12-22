@@ -184,4 +184,86 @@ class InventoryController extends BaseController
 
         return redirect()->to(site_url('admin/inventory'));
     }
+
+    /**
+     * FUNCTION: updateSupplier()
+     *
+     * PURPOSE:
+     * Updates an existing supplier's contact person, phone, email, and city.
+     */
+    public function updateSupplier(int $supplierId): RedirectResponse
+    {
+        if (! $this->validate(['name' => 'required|min_length[2]|max_length[140]'])) {
+            return redirect()->back()->with('errors', $this->validator->getErrors());
+        }
+
+        $name = trim((string) $this->request->getPost('name'));
+        $this->inventoryModel->updateSupplier($supplierId, [
+            'name'           => $name,
+            'contact_person' => trim((string) $this->request->getPost('contact_person')),
+            'phone'          => trim((string) $this->request->getPost('phone')),
+            'email'          => trim((string) $this->request->getPost('email')),
+            'city'           => trim((string) $this->request->getPost('city')),
+        ]);
+
+        $this->setFlash('success', 'Supplier "' . $name . '" updated.');
+
+        return redirect()->to(site_url('admin/inventory'));
+    }
+
+    /**
+     * FUNCTION: revokeSupplier()
+     *
+     * PURPOSE:
+     * Revokes or re-activates a supplier in procurement operations.
+     */
+    public function revokeSupplier(int $supplierId): RedirectResponse
+    {
+        $next = $this->inventoryModel->toggleSupplierActive($supplierId);
+        if ($next === null) {
+            $this->setFlash('error', 'Supplier not found.');
+
+            return redirect()->to(site_url('admin/inventory'));
+        }
+
+        (new AuditLogModel())->logEvent(
+            (int) $this->session->get('user_id'),
+            $next === 1 ? 'supplier_activated' : 'supplier_revoked',
+            'supplier',
+            $supplierId,
+            'Set supplier active=' . $next,
+            $this->request->getIPAddress(),
+            $this->request->getUserAgent()->getAgentString()
+        );
+
+        $this->setFlash('info', $next === 1 ? 'Supplier re-activated.' : 'Supplier revoked.');
+
+        return redirect()->to(site_url('admin/inventory'));
+    }
+
+    /**
+     * FUNCTION: deleteSupplier()
+     *
+     * PURPOSE:
+     * Deletes a supplier if no purchase receipts depend on it.
+     */
+    public function deleteSupplier(int $supplierId): RedirectResponse
+    {
+        $res = $this->inventoryModel->deleteSupplier($supplierId);
+        if ($res['ok']) {
+            (new AuditLogModel())->logEvent(
+                (int) $this->session->get('user_id'),
+                'supplier_deleted',
+                'supplier',
+                $supplierId,
+                $res['message'],
+                $this->request->getIPAddress(),
+                $this->request->getUserAgent()->getAgentString()
+            );
+        }
+
+        $this->setFlash($res['ok'] ? 'info' : 'error', $res['message']);
+
+        return redirect()->to(site_url('admin/inventory'));
+    }
 }

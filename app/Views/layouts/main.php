@@ -16,7 +16,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= esc($pageTitle ?? 'OPTICAL STOP — Smart Optical Retail') ?></title>
+    <title><?= esc($pageTitle ?? 'OptiVista — SEE MORE. LIVE BETTER.') ?></title>
+    <link rel="icon" type="image/svg+xml" href="<?= base_url('assets/images/optivista-icon.svg') ?>">
+    <?= $this->include('components/_seo_head') ?>
     <link rel="stylesheet" href="<?= base_url('assets/css/main.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/customer.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/responsive.css') ?>">
@@ -29,12 +31,8 @@
     <!-- Main Storefront Header -->
     <header class="os-header">
         <div class="os-container os-header-inner">
-            <a href="<?= site_url('/') ?>" class="os-brand" aria-label="Optical Stop Home">
-                <span class="os-brand-mark" aria-hidden="true">OO</span>
-                <span class="os-brand-text">
-                    <strong>OPTICAL STOP</strong>
-                    <small>Atelier Eyewear &amp; Care</small>
-                </span>
+            <a href="<?= site_url('/') ?>" class="os-brand" aria-label="OptiVista Home">
+                <?= view('components/_optivista_logo', ['logoTheme' => 'light', 'logoMode' => 'full', 'logoUid' => 'mainhdr']) ?>
             </a>
 
             <!-- Pure-CSS Mobile Navigation Toggle -->
@@ -89,11 +87,7 @@
         <div class="os-container os-footer-grid">
             <div class="os-footer-col">
                 <div class="os-brand os-brand-footer">
-                    <span class="os-brand-mark" aria-hidden="true">OO</span>
-                    <span class="os-brand-text">
-                        <strong>OPTICAL STOP</strong>
-                        <small>Atelier Eyewear &amp; Care</small>
-                    </span>
+                    <?= view('components/_optivista_logo', ['logoTheme' => 'dark', 'logoMode' => 'full', 'logoUid' => 'mainftr']) ?>
                 </div>
                 <p class="os-footer-desc">
                     Smart optical retail studio uniting curated eyewear craftsmanship, prescription
@@ -130,7 +124,7 @@
         </div>
         <div class="os-footer-bottom">
             <div class="os-container os-footer-bottom-inner">
-                <span>&copy; <?= date('Y') ?> Optical Stop. Precision Eyewear &amp; Smart Retail Studio.</span>
+                <span>&copy; <?= date('Y') ?> OptiVista. SEE MORE. LIVE BETTER.</span>
                 <span><a href="<?= site_url('system-health') ?>">Diagnostics</a> &bull; <a href="<?= site_url('contact') ?>">100 Feet Road, Indiranagar</a></span>
             </div>
         </div>
@@ -143,13 +137,13 @@
         <div id="os-chatbot-drawer"
              class="os-chatbot-drawer"
              role="dialog"
-             aria-label="Optical Stop Assistant"
+             aria-label="OptiVista Assistant"
              data-state-url="<?= esc(site_url('chatbot/widget-state'), 'attr') ?>"
              data-ask-url="<?= esc(site_url('chatbot/widget-ask'), 'attr') ?>"
              data-new-url="<?= esc(site_url('chatbot/widget-new'), 'attr') ?>">
             <div class="os-widget-head">
                 <div>
-                    <strong>Optical Stop Assistant</strong>
+                    <strong>OptiVista Assistant</strong>
                     <small id="os-widget-mode">Multilingual &amp; Voice Ready</small>
                 </div>
                 <div class="os-widget-head-actions">

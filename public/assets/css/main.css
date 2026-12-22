@@ -163,8 +163,73 @@ h1,
     transition: transform 0.25s ease;
 }
 
-.os-brand:hover .os-brand-mark {
-    transform: rotate(-4deg) scale(1.05);
+.os-brand:hover .os-brand-mark,
+.os-brand:hover .ov-app-badge,
+.os-brand:hover .ov-monogram-svg {
+    transform: rotate(-3deg) scale(1.04);
+}
+
+/* OptiVista Unified Brand Logo Lockup */
+.ov-logo-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.62rem;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.ov-monogram-svg {
+    width: 48px;
+    height: 31px;
+    flex-shrink: 0;
+    transition: transform 0.22s ease;
+}
+
+.ov-app-badge {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    box-shadow: 0 6px 14px rgba(9, 36, 88, 0.22);
+    transition: transform 0.22s ease;
+}
+
+.ov-app-badge svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.ov-wordmark-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.16rem;
+}
+
+.ov-wordmark {
+    font-size: 1.28rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #081d42;
+    line-height: 1;
+}
+
+.ov-tagline {
+    font-size: 0.57rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #526473;
+    line-height: 1;
+}
+
+.ov-logo-lockup.is-dark .ov-wordmark {
+    color: #ffffff;
+}
+
+.ov-logo-lockup.is-dark .ov-tagline {
+    color: #9ec5e2;
 }
 
 .os-brand-text {

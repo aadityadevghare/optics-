@@ -42,3 +42,51 @@
     background: rgba(255, 255, 255, 0.1);
     color: #bfe0f2;
 }
+
+/* Action rows & semantic Edit / Revoke / Trash controls across Admin tables */
+.os-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+}
+
+.os-btn-warn {
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+}
+
+.os-btn-warn:hover {
+    background: #fef3c7;
+    color: #78350f;
+}
+
+.os-btn-danger {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.os-btn-danger:hover {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+details.os-inline-edit {
+    display: inline-block;
+}
+
+details.os-inline-edit summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+details.os-inline-edit[open] .os-inline-edit-panel {
+    margin-top: 0.45rem;
+    padding: 0.65rem;
+    border: 1px solid var(--os-border, #e2e8f0);
+    border-radius: 10px;
+    background: #f8fafc;
+    min-width: 240px;
+}

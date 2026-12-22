@@ -403,7 +403,11 @@ class MembershipModel extends Model
      */
     public function getAllCoupons(): array
     {
-        return $this->db->table('coupons')->orderBy('id', 'DESC')->get()->getResultArray();
+        return $this->db->table('coupons')
+            ->where('deleted_at IS NULL', null, false)
+            ->orderBy('id', 'DESC')
+            ->get()
+            ->getResultArray();
     }
 
     /**
@@ -565,5 +569,84 @@ class MembershipModel extends Model
         $this->db->transCommit();
 
         return ['ok' => true, 'message' => 'Awarded +' . $bonusPts . ' referral bonus points cleanly!'];
+    }
+
+    /**
+     * FUNCTION: updateCoupon()
+     *
+     * PURPOSE:
+     * Updates an existing coupon's offer title, value, usage cap, and validity window.
+     *
+     * @param array<string, mixed> $data
+     */
+    public function updateCoupon(int $couponId, array $data): bool
+    {
+        return (bool) $this->db->table('coupons')->where('id', $couponId)->update([
+            'title'            => trim((string) $data['title']),
+            'discount_type'    => (string) $data['discount_type'],
+            'discount_value'   => (float) $data['discount_value'],
+            'min_order_amount' => (float) $data['min_order_amount'],
+            'usage_limit'      => (int) $data['usage_limit'],
+            'valid_from'       => (string) $data['valid_from'],
+            'valid_until'      => (string) $data['valid_until'],
+            'updated_at'       => date('Y-m-d H:i:s'),
+        ]);
+    }
+
+    /**
+     * FUNCTION: toggleCouponActive()
+     *
+     * PURPOSE:
+     * Revokes or re-activates a promotional coupon code.
+     */
+    public function toggleCouponActive(int $couponId): ?int
+    {
+        $row = $this->db->table('coupons')->where('id', $couponId)->where('deleted_at IS NULL', null, false)->get()->getRowArray();
+        if (! $row) {
+            return null;
+        }
+        $next = ((int) ($row['is_active'] ?? 1) === 1) ? 0 : 1;
+        $this->db->table('coupons')->where('id', $couponId)->update([
+            'is_active'  => $next,
+            'updated_at' => date('Y-m-d H:i:s'),
+        ]);
+
+        return $next;
+    }
+
+    /**
+     * FUNCTION: deleteCoupon()
+     *
+     * PURPOSE:
+     * Soft-deletes a promotional coupon into the Trash Bin (`deleted_at`).
+     */
+    public function deleteCoupon(int $couponId): bool
+    {
+        $now = date('Y-m-d H:i:s');
+
+        return (bool) $this->db->table('coupons')->where('id', $couponId)->update([
+            'is_active'  => 0,
+            'deleted_at' => $now,
+            'updated_at' => $now,
+        ]);
+    }
+
+    /**
+     * FUNCTION: revokeReferral()
+     *
+     * PURPOSE:
+     * Revokes/cancels a pending referral invitation before points are awarded.
+     */
+    public function revokeReferral(int $referralId): bool
+    {
+        $row = $this->db->table('referrals')->where('id', $referralId)->get()->getRowArray();
+        if (! $row || (string) $row['status'] === 'completed') {
+            return false;
+        }
+
+        return (bool) $this->db->table('referrals')->where('id', $referralId)->update([
+            'status'     => 'revoked',
+            'updated_at' => date('Y-m-d H:i:s'),
+        ]);
     }
 }

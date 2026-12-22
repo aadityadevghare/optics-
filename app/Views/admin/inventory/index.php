@@ -133,4 +133,49 @@
     </section>
 </div>
 
+<section class="os-card os-mt-md">
+    <h3>Registered Optical Suppliers</h3>
+    <?php if (empty($suppliers)): ?>
+        <p class="os-muted os-mt-sm">No suppliers recorded yet.</p>
+    <?php else: ?>
+        <table class="os-table os-mt-sm">
+            <thead><tr><th>Supplier</th><th>Contact</th><th>City</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+                <?php foreach ($suppliers as $sup): ?>
+                    <tr>
+                        <td><strong><?= esc($sup['name']) ?></strong><br><small class="os-muted"><?= esc($sup['contact_person'] ?: '-') ?></small></td>
+                        <td><?= esc($sup['phone'] ?: '-') ?><br><small class="os-muted"><?= esc($sup['email'] ?: '-') ?></small></td>
+                        <td><?= esc($sup['city'] ?: '-') ?></td>
+                        <td><span class="os-badge <?= (int) ($sup['is_active'] ?? 1) === 1 ? 'os-badge-success' : 'os-badge-danger' ?>"><?= (int) ($sup['is_active'] ?? 1) === 1 ? 'Active' : 'Revoked' ?></span></td>
+                        <td>
+                            <div class="os-action-row">
+                                <details class="os-inline-edit">
+                                    <summary class="os-btn os-btn-outline os-btn-sm">Edit</summary>
+                                    <form action="<?= site_url('admin/suppliers/update/' . $sup['id']) ?>" method="post" class="os-form os-inline-edit-panel">
+                                        <?= csrf_field() ?>
+                                        <input type="text" name="name" class="os-input" value="<?= esc($sup['name'], 'attr') ?>" required>
+                                        <input type="text" name="contact_person" class="os-input" value="<?= esc((string) ($sup['contact_person'] ?? ''), 'attr') ?>" placeholder="Contact">
+                                        <input type="text" name="phone" class="os-input" value="<?= esc((string) ($sup['phone'] ?? ''), 'attr') ?>" placeholder="Phone">
+                                        <input type="email" name="email" class="os-input" value="<?= esc((string) ($sup['email'] ?? ''), 'attr') ?>" placeholder="Email">
+                                        <input type="text" name="city" class="os-input" value="<?= esc((string) ($sup['city'] ?? ''), 'attr') ?>" placeholder="City">
+                                        <button type="submit" class="os-btn os-btn-primary os-btn-sm">Save Supplier</button>
+                                    </form>
+                                </details>
+                                <form action="<?= site_url('admin/suppliers/revoke/' . $sup['id']) ?>" method="post" class="os-inline-form">
+                                    <?= csrf_field() ?>
+                                    <button type="submit" class="os-btn os-btn-warn os-btn-sm"><?= (int) ($sup['is_active'] ?? 1) === 1 ? 'Revoke' : 'Activate' ?></button>
+                                </form>
+                                <form action="<?= site_url('admin/suppliers/delete/' . $sup['id']) ?>" method="post" class="os-inline-form">
+                                    <?= csrf_field() ?>
+                                    <button type="submit" class="os-btn os-btn-danger os-btn-sm">Trash</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+</section>
+
 <?= $this->endSection() ?>

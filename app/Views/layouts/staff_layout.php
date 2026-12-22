@@ -16,7 +16,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= esc($pageTitle ?? 'Staff Operations — OPTICAL STOP') ?></title>
+    <title><?= esc($pageTitle ?? 'Staff Operations — OptiVista') ?></title>
+    <meta name="author" content="AADITYA DEVGHARE, SONAL TRIPATHI">
+    <meta name="ideation" content="DRISHYA SOLUTION">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml" href="<?= base_url('assets/images/optivista-icon.svg') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/main.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/staff.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/dashboard.css') ?>">
@@ -28,11 +32,7 @@
         <aside class="os-sidebar os-sidebar-staff" aria-label="Staff Navigation">
             <div class="os-sidebar-brand">
                 <a href="<?= site_url('/') ?>" class="os-brand">
-                    <span class="os-brand-mark" aria-hidden="true">OO</span>
-                    <span class="os-brand-text">
-                        <strong>OPTICAL STOP</strong>
-                        <small>Staff Desk</small>
-                    </span>
+                    <?= view('components/_optivista_logo', ['logoTheme' => 'light', 'logoMode' => 'badge', 'logoSub' => 'Staff Desk', 'logoUid' => 'stflay']) ?>
                 </a>
             </div>
 
@@ -41,6 +41,7 @@
                 <span class="os-nav-section-label">Daily Counter</span>
                 <?php if (in_array('staff.dashboard', $perms, true)): ?>
                     <a href="<?= site_url('staff/dashboard') ?>" class="os-sidebar-link <?= ($activeRoute ?? '') === 'staff/dashboard' ? 'is-active' : '' ?>">Staff Dashboard</a>
+                    <a href="<?= site_url('staff/hrms') ?>" class="os-sidebar-link <?= str_starts_with($activeRoute ?? '', 'staff/hrms') ? 'is-active' : '' ?>">My Targets, Perks &amp; Pay</a>
                 <?php endif; ?>
                 <?php if (in_array('staff.barcode', $perms, true)): ?>
                     <a href="<?= site_url('staff/barcode') ?>" class="os-sidebar-link <?= str_starts_with($activeRoute ?? '', 'staff/barcode') ? 'is-active' : '' ?>">Barcode Lookup</a>

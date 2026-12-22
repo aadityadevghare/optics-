@@ -50,7 +50,8 @@ class RegisterController extends BaseController
         }
 
         return $this->renderView('auth/register', [
-            'pageTitle' => 'Create Customer Account — OPTICAL STOP',
+            'pageTitle'  => 'Create Customer Account — OptiVista',
+            'metaRobots' => 'noindex, nofollow',
         ]);
     }
 

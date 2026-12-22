@@ -24,6 +24,7 @@
 namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
+use App\Models\AuditLogModel;
 use App\Models\CustomerModel;
 use App\Models\NotificationDispatchModel;
 use App\Models\OrderModel;
@@ -196,6 +197,63 @@ class NotificationController extends BaseController
 
         $this->dispatchModel->setNotificationMode($mode, (int) $this->session->get('user_id'));
         $this->setFlash('success', 'Post-purchase notification workflow set to ' . ($mode === 'auto' ? 'Automatic Send' : 'Manual Admin Review') . '.');
+
+        return redirect()->to(site_url('admin/notifications'));
+    }
+
+    /**
+     * FUNCTION: revoke()
+     *
+     * PURPOSE:
+     * Revokes a pending draft or marks an earlier dispatch record as revoked.
+     */
+    public function revoke(int $dispatchId): RedirectResponse
+    {
+        $row = $this->dispatchModel->find($dispatchId);
+        if (! $row) {
+            $this->setFlash('error', 'Notification record not found.');
+
+            return redirect()->to(site_url('admin/notifications'));
+        }
+
+        $this->dispatchModel->update($dispatchId, ['dispatch_status' => 'revoked']);
+        (new AuditLogModel())->logEvent(
+            (int) $this->session->get('user_id'),
+            'notification_revoked',
+            'notification_dispatches',
+            $dispatchId,
+            'Revoked notification "' . $row['title'] . '"',
+            $this->request->getIPAddress(),
+            $this->request->getUserAgent()->getAgentString()
+        );
+
+        $this->setFlash('info', 'Notification "' . $row['title'] . '" revoked.');
+
+        return redirect()->to(site_url('admin/notifications'));
+    }
+
+    /**
+     * FUNCTION: delete()
+     *
+     * PURPOSE:
+     * Deletes a notification draft or history entry cleanly.
+     */
+    public function delete(int $dispatchId): RedirectResponse
+    {
+        $row = $this->dispatchModel->find($dispatchId);
+        if ($row) {
+            $this->dispatchModel->delete($dispatchId);
+            (new AuditLogModel())->logEvent(
+                (int) $this->session->get('user_id'),
+                'notification_deleted',
+                'notification_dispatches',
+                $dispatchId,
+                'Deleted notification "' . $row['title'] . '"',
+                $this->request->getIPAddress(),
+                $this->request->getUserAgent()->getAgentString()
+            );
+            $this->setFlash('info', 'Notification deleted.');
+        }
 
         return redirect()->to(site_url('admin/notifications'));
     }

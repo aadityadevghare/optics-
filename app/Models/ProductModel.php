@@ -537,6 +537,128 @@ class ProductModel extends Model
     }
 
     /**
+     * FUNCTION: updateBrand()
+     *
+     * PURPOSE:
+     * Updates an existing optical brand's name, country, and description.
+     */
+    public function updateBrand(int $brandId, array $data): bool
+    {
+        return (bool) $this->db->table('brands')->where('id', $brandId)->update([
+            'name'        => $data['name'],
+            'country'     => $data['country'] ?: null,
+            'description' => $data['description'] ?: null,
+            'updated_at'  => date('Y-m-d H:i:s'),
+        ]);
+    }
+
+    /**
+     * FUNCTION: toggleBrandActive()
+     *
+     * PURPOSE:
+     * Revokes or restores active availability of a brand.
+     */
+    public function toggleBrandActive(int $brandId): ?int
+    {
+        $row = $this->db->table('brands')->where('id', $brandId)->where('deleted_at IS NULL', null, false)->get()->getRowArray();
+        if (! $row) {
+            return null;
+        }
+        $next = ((int) $row['is_active'] === 1) ? 0 : 1;
+        $this->db->table('brands')->where('id', $brandId)->update([
+            'is_active'  => $next,
+            'updated_at' => date('Y-m-d H:i:s'),
+        ]);
+
+        return $next;
+    }
+
+    /**
+     * FUNCTION: deleteBrand()
+     *
+     * PURPOSE:
+     * Soft-deletes a brand into the Trash Bin (`deleted_at`) unless active products depend on it.
+     *
+     * @return array{ok: bool, message: string}
+     */
+    public function deleteBrand(int $brandId): array
+    {
+        $row = $this->db->table('brands')->where('id', $brandId)->where('deleted_at IS NULL', null, false)->get()->getRowArray();
+        if (! $row) {
+            return ['ok' => false, 'message' => 'Brand not found.'];
+        }
+        $linked = $this->db->table('products')->where('brand_id', $brandId)->where('deleted_at IS NULL', null, false)->countAllResults();
+        if ($linked > 0) {
+            return ['ok' => false, 'message' => 'Cannot trash brand "' . $row['name'] . '" while ' . $linked . ' product(s) are assigned to it. Reassign or trash those products first, or use Revoke.'];
+        }
+        $now = date('Y-m-d H:i:s');
+        $this->db->table('brands')->where('id', $brandId)->update(['is_active' => 0, 'deleted_at' => $now, 'updated_at' => $now]);
+
+        return ['ok' => true, 'message' => 'Brand "' . $row['name'] . '" moved to Trash.'];
+    }
+
+    /**
+     * FUNCTION: updateCategory()
+     *
+     * PURPOSE:
+     * Updates an existing category's name, order, and description.
+     */
+    public function updateCategory(int $categoryId, array $data): bool
+    {
+        return (bool) $this->db->table('categories')->where('id', $categoryId)->update([
+            'name'          => $data['name'],
+            'description'   => $data['description'] ?: null,
+            'display_order' => (int) ($data['display_order'] ?? 0),
+            'updated_at'    => date('Y-m-d H:i:s'),
+        ]);
+    }
+
+    /**
+     * FUNCTION: toggleCategoryActive()
+     *
+     * PURPOSE:
+     * Revokes or restores active availability of a category.
+     */
+    public function toggleCategoryActive(int $categoryId): ?int
+    {
+        $row = $this->db->table('categories')->where('id', $categoryId)->where('deleted_at IS NULL', null, false)->get()->getRowArray();
+        if (! $row) {
+            return null;
+        }
+        $next = ((int) $row['is_active'] === 1) ? 0 : 1;
+        $this->db->table('categories')->where('id', $categoryId)->update([
+            'is_active'  => $next,
+            'updated_at' => date('Y-m-d H:i:s'),
+        ]);
+
+        return $next;
+    }
+
+    /**
+     * FUNCTION: deleteCategory()
+     *
+     * PURPOSE:
+     * Soft-deletes a category into the Trash Bin unless active products depend on it.
+     *
+     * @return array{ok: bool, message: string}
+     */
+    public function deleteCategory(int $categoryId): array
+    {
+        $row = $this->db->table('categories')->where('id', $categoryId)->where('deleted_at IS NULL', null, false)->get()->getRowArray();
+        if (! $row) {
+            return ['ok' => false, 'message' => 'Category not found.'];
+        }
+        $linked = $this->db->table('products')->where('category_id', $categoryId)->where('deleted_at IS NULL', null, false)->countAllResults();
+        if ($linked > 0) {
+            return ['ok' => false, 'message' => 'Cannot trash category "' . $row['name'] . '" while ' . $linked . ' product(s) belong to it. Use Revoke or reassign products first.'];
+        }
+        $now = date('Y-m-d H:i:s');
+        $this->db->table('categories')->where('id', $categoryId)->update(['is_active' => 0, 'deleted_at' => $now, 'updated_at' => $now]);
+
+        return ['ok' => true, 'message' => 'Category "' . $row['name'] . '" moved to Trash.'];
+    }
+
+    /**
      * FUNCTION: getProductsByIdsForCompare()
      *
      * PURPOSE:

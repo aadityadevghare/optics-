@@ -3,23 +3,26 @@
    Smooth, performant hardware-accelerated transitions & reveals
    ========================================================================== */
 
-/* Scroll-triggered Reveal */
+/* Scroll-triggered Reveal (safe progressive opacity when JS is ready) */
 .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.65s var(--ease-smooth), transform 0.65s var(--ease-smooth);
-    will-change: opacity, transform;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.55s var(--ease-smooth), transform 0.55s var(--ease-smooth);
 }
-.reveal.reveal-left {
+html.lk-anim-ready .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+}
+html.lk-anim-ready .reveal.reveal-left {
     transform: translateX(-28px);
 }
-.reveal.reveal-right {
+html.lk-anim-ready .reveal.reveal-right {
     transform: translateX(28px);
 }
-.reveal.reveal-scale {
+html.lk-anim-ready .reveal.reveal-scale {
     transform: scale(0.95);
 }
-.reveal.is-visible {
+html.lk-anim-ready .reveal.is-visible {
     opacity: 1;
     transform: translate(0, 0) scale(1);
 }

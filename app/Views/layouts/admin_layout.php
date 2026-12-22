@@ -16,7 +16,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= esc($pageTitle ?? 'Admin Panel — OPTICAL STOP') ?></title>
+    <title><?= esc($pageTitle ?? 'Admin Panel — OptiVista') ?></title>
+    <meta name="author" content="AADITYA DEVGHARE, SONAL TRIPATHI">
+    <meta name="ideation" content="DRISHYA SOLUTION">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml" href="<?= base_url('assets/images/optivista-icon.svg') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/main.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/admin.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/dashboard.css') ?>">
@@ -28,11 +32,7 @@
         <aside class="os-sidebar os-sidebar-admin" aria-label="Admin Navigation">
             <div class="os-sidebar-brand">
                 <a href="<?= site_url('/') ?>" class="os-brand os-brand-light">
-                    <span class="os-brand-mark" aria-hidden="true">OO</span>
-                    <span class="os-brand-text">
-                        <strong>OPTICAL STOP</strong>
-                        <small>Owner &amp; Admin</small>
-                    </span>
+                    <?= view('components/_optivista_logo', ['logoTheme' => 'dark', 'logoMode' => 'badge', 'logoSub' => 'Owner & Admin', 'logoUid' => 'admlay']) ?>
                 </a>
             </div>
 
@@ -55,8 +55,10 @@
 
                 <span class="os-nav-section-label">Operations &amp; AI</span>
                 <a href="<?= site_url('admin/staff') ?>" class="os-sidebar-link <?= str_starts_with($activeRoute ?? '', 'admin/staff') ? 'is-active' : '' ?>">Staff, Perms &amp; Repairs</a>
+                <a href="<?= site_url('admin/hrms') ?>" class="os-sidebar-link <?= str_starts_with($activeRoute ?? '', 'admin/hrms') ? 'is-active' : '' ?>">HRMS, Targets &amp; Payroll</a>
                 <a href="<?= site_url('admin/notifications') ?>" class="os-sidebar-link <?= str_starts_with($activeRoute ?? '', 'admin/notifications') ? 'is-active' : '' ?>">Notification Center</a>
                 <a href="<?= site_url('admin/chatbot') ?>" class="os-sidebar-link <?= str_starts_with($activeRoute ?? '', 'admin/chatbot') ? 'is-active' : '' ?>">AI Chatbot Knowledge</a>
+                <a href="<?= site_url('admin/trash') ?>" class="os-sidebar-link <?= str_starts_with($activeRoute ?? '', 'admin/trash') ? 'is-active' : '' ?>">Trash &amp; Revoked Bin</a>
             </nav>
 
             <div class="os-sidebar-footer">

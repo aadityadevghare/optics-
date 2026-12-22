@@ -52,6 +52,7 @@ window.LENSORA = window.LENSORA || {};
             els.forEach(e => e.classList.add('is-visible'));
             return;
         }
+        document.documentElement.classList.add('lk-anim-ready');
         const obs = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -59,8 +60,11 @@ window.LENSORA = window.LENSORA || {};
                     obs.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+        }, { threshold: 0.05, rootMargin: '0px 0px 80px 0px' });
         els.forEach(e => obs.observe(e));
+        setTimeout(() => {
+            els.forEach(e => e.classList.add('is-visible'));
+        }, 1200);
     }
 
     function initQuickView() {

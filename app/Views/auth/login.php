@@ -19,7 +19,7 @@ $errors = session()->getFlashdata('errors') ?? [];
     <div class="os-container os-auth-wrapper">
         <div class="os-card os-auth-card">
             <span class="os-eyebrow">Secure Account Access</span>
-            <h1>Sign In to Optical Stop</h1>
+            <h1>Sign In to OptiVista</h1>
             <p class="os-muted">Enter your registered email and password to access your Customer, Staff, or Admin panel.</p>
 
             <form action="<?= site_url('login') ?>" method="post" class="os-form os-mt-md" novalidate>

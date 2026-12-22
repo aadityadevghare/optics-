@@ -94,11 +94,13 @@ $statusBadge = static function (string $status): string {
                             <label class="os-checkbox-label"><input type="checkbox" name="send_email" value="1" checked><span>Email</span></label>
                             <label class="os-checkbox-label"><input type="checkbox" name="send_whatsapp" value="1" checked><span>WhatsApp</span></label>
                         </div>
-                        <div class="os-hero-cta">
+                        <div class="os-action-row">
                             <?php if (! empty($draft['whatsapp_url'])): ?>
                                 <a href="<?= esc($draft['whatsapp_url'], 'attr') ?>" target="_blank" rel="noopener" class="os-btn os-btn-outline os-btn-sm">Preview WhatsApp</a>
                             <?php endif; ?>
                             <button type="submit" class="os-btn os-btn-primary os-btn-sm">Generate &amp; Send Now</button>
+                            <button type="submit" formaction="<?= site_url('admin/notifications/revoke/' . $draft['id']) ?>" formnovalidate class="os-btn os-btn-warn os-btn-sm">Revoke</button>
+                            <button type="submit" formaction="<?= site_url('admin/notifications/delete/' . $draft['id']) ?>" formnovalidate class="os-btn os-btn-danger os-btn-sm">Trash</button>
                         </div>
                     </div>
                 </form>
@@ -206,13 +208,23 @@ $statusBadge = static function (string $status): string {
                         <td><span class="os-badge <?= $statusBadge((string) $row['email_status']) ?>"><?= esc(ucfirst(str_replace('_', ' ', (string) $row['email_status']))) ?></span></td>
                         <td><span class="os-badge <?= $statusBadge((string) $row['whatsapp_status']) ?>"><?= esc(ucfirst(str_replace('_', ' ', (string) $row['whatsapp_status']))) ?></span></td>
                         <td>
-                            <div class="os-hero-cta">
+                            <div class="os-action-row">
                                 <?php if (! empty($row['whatsapp_url'])): ?>
                                     <a href="<?= esc($row['whatsapp_url'], 'attr') ?>" target="_blank" rel="noopener" class="os-btn os-btn-outline os-btn-sm">WhatsApp</a>
                                 <?php endif; ?>
                                 <?php if (! empty($row['mailto_url'])): ?>
                                     <a href="<?= esc($row['mailto_url'], 'attr') ?>" class="os-btn os-btn-outline os-btn-sm">Mail App</a>
                                 <?php endif; ?>
+                                <?php if (($row['dispatch_status'] ?? '') !== 'revoked'): ?>
+                                    <form action="<?= site_url('admin/notifications/revoke/' . $row['id']) ?>" method="post" class="os-inline-form">
+                                        <?= csrf_field() ?>
+                                        <button type="submit" class="os-btn os-btn-warn os-btn-sm">Revoke</button>
+                                    </form>
+                                <?php endif; ?>
+                                <form action="<?= site_url('admin/notifications/delete/' . $row['id']) ?>" method="post" class="os-inline-form">
+                                    <?= csrf_field() ?>
+                                    <button type="submit" class="os-btn os-btn-danger os-btn-sm">Trash</button>
+                                </form>
                             </div>
                         </td>
                     </tr>

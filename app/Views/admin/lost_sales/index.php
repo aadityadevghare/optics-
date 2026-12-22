@@ -81,12 +81,16 @@
                                     <?= csrf_field() ?>
                                     <select name="status" class="os-input">
                                         <option value="converted">Recovered (Purchased)</option>
-                                        <option value="lost">Closed Lost</option>
+                                        <option value="lost">Revoke / Close Lost</option>
                                     </select>
                                     <input type="text" name="order_number" class="os-input" placeholder="Order # (Optional)">
-                                    <button type="submit" class="os-btn os-btn-outline os-btn-sm">Update</button>
+                                    <button type="submit" class="os-btn os-btn-outline os-btn-sm">Save Disposition</button>
                                 </form>
                             <?php endif; ?>
+                            <form action="<?= site_url('admin/lost-sales/delete/' . $enq['id']) ?>" method="post" class="os-inline-form os-mt-sm">
+                                <?= csrf_field() ?>
+                                <button type="submit" class="os-btn os-btn-danger os-btn-sm">Trash Enquiry</button>
+                            </form>
                         </td>
                     </tr>
                 <?php endforeach; ?>

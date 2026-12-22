@@ -15,7 +15,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>500 Server Error — OPTICAL STOP</title>
+    <title>500 Server Error — OptiVista</title>
     <link rel="stylesheet" href="<?= base_url('assets/css/main.css') ?>">
 </head>
 <body class="os-body os-error-body">
@@ -23,7 +23,7 @@
         <span class="os-badge os-badge-danger">500</span>
         <h1>Something Went Wrong</h1>
         <p>An unexpected error occurred. The issue has been logged privately for our team.</p>
-        <a href="<?= site_url('/') ?>" class="os-btn os-btn-primary">Back to Optical Stop</a>
+        <a href="<?= site_url('/') ?>" class="os-btn os-btn-primary">Back to OptiVista</a>
     </main>
 </body>
 </html>

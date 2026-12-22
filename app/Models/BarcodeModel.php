@@ -39,6 +39,7 @@ class BarcodeModel extends Model
         'barcode_value',
         'barcode_type',
         'is_primary',
+        'is_active',
     ];
 
     protected $useTimestamps = true;
@@ -110,6 +111,7 @@ class BarcodeModel extends Model
             ->join('brands b', 'b.id = p.brand_id')
             ->join('product_stock ps', 'ps.product_id = p.id', 'left')
             ->where('pb.barcode_value', $code)
+            ->where('pb.is_active', 1)
             ->where('p.deleted_at IS NULL', null, false)
             ->get()
             ->getRowArray();

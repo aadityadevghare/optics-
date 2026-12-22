@@ -253,4 +253,69 @@ class BillingController extends BaseController
             'backUrl'   => site_url('admin/billing'),
         ]);
     }
+
+    /**
+     * FUNCTION: revokeOrder()
+     *
+     * PURPOSE:
+     * Revokes/cancels an order and atomically restores all purchased stock units.
+     */
+    public function revokeOrder(int $orderId): RedirectResponse
+    {
+        $actorId = (int) $this->session->get('user_id');
+        $res     = $this->orderModel->updateOrderStatusWithRestock($orderId, 'cancelled', $actorId);
+
+        if ($res['ok']) {
+            (new AuditLogModel())->logEvent(
+                $actorId,
+                'order_revoked',
+                'order',
+                $orderId,
+                'Revoked / cancelled order with stock restock',
+                $this->request->getIPAddress(),
+                $this->request->getUserAgent()->getAgentString()
+            );
+        }
+
+        $this->setFlash($res['ok'] ? 'info' : 'error', $res['ok'] ? 'Order revoked (cancelled & stock restored).' : $res['message']);
+
+        return redirect()->to(site_url('admin/billing'));
+    }
+
+    /**
+     * FUNCTION: deleteOrder()
+     *
+     * PURPOSE:
+     * Safely cancels & restocks an order if still active, then soft-deletes it to Trash Bin.
+     */
+    public function deleteOrder(int $orderId): RedirectResponse
+    {
+        $order = $this->orderModel->find($orderId);
+        if (! $order) {
+            $this->setFlash('error', 'Order not found.');
+
+            return redirect()->to(site_url('admin/billing'));
+        }
+
+        $actorId = (int) $this->session->get('user_id');
+        if (! in_array((string) $order['order_status'], ['cancelled', 'returned'], true)) {
+            $this->orderModel->updateOrderStatusWithRestock($orderId, 'cancelled', $actorId);
+        }
+
+        $this->orderModel->delete($orderId);
+
+        (new AuditLogModel())->logEvent(
+            $actorId,
+            'order_trashed',
+            'order',
+            $orderId,
+            'Moved order ' . $order['order_number'] . ' to Trash Bin',
+            $this->request->getIPAddress(),
+            $this->request->getUserAgent()->getAgentString()
+        );
+
+        $this->setFlash('info', 'Order ' . $order['order_number'] . ' moved to Trash.');
+
+        return redirect()->to(site_url('admin/billing'));
+    }
 }

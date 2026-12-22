@@ -268,6 +268,7 @@ foreach ($heroSlides as $hs) {
 
 <!-- 1. HERO SECTION — Full-Width Campaign Slider (Real Video Auto-Support + Animated Motion Stage) -->
 <section class="lk-hero">
+    <h1 class="visually-hidden">OptiVista — Handcrafted Eyeglasses, Polarized Sunglasses, Contact Lenses &amp; Free Digital Eye Tests</h1>
     <div id="heroCarousel" class="carousel slide carousel-fade">
         <canvas id="heroMotionCanvas" aria-hidden="true"></canvas>
         <div class="lk-light-sweep" aria-hidden="true"></div>
@@ -742,33 +743,49 @@ foreach ($heroSlides as $hs) {
 </section>
 
 <!-- 9. SHOP BY FRAME SHAPE -->
-<section class="section-block" style="background:var(--bg-surface)">
+<section class="section-block" style="background:#ffffff">
     <div class="container-xl-custom">
-        <div class="text-center mb-4 reveal">
-            <span class="section-eyebrow">Find Your Silhouette</span>
-            <h2 class="section-title mb-1">Shop by Frame Shape</h2>
+        <?php
+        $eyeglassShapes = [
+            ['name' => 'Rectangle',  'param' => 'Rectangle', 'img' => 'assets/lensora/images/shapes/eye-rectangle.jpg'],
+            ['name' => 'Cateye',     'param' => 'Cat-Eye',   'img' => 'assets/lensora/images/shapes/eye-cateye.jpg'],
+            ['name' => 'Geometric',  'param' => 'Geometric', 'img' => 'assets/lensora/images/shapes/eye-geometric.jpg'],
+            ['name' => 'Round',      'param' => 'Round',     'img' => 'assets/lensora/images/shapes/eye-round.jpg'],
+            ['name' => 'Clubmaster', 'param' => 'Wayfarer',  'img' => 'assets/lensora/images/shapes/eye-clubmaster.jpg'],
+            ['name' => 'Square',     'param' => 'Square',    'img' => 'assets/lensora/images/shapes/eye-square.jpg'],
+            ['name' => 'Aviator',    'param' => 'Aviator',   'img' => 'assets/lensora/images/shapes/eye-aviator.jpg'],
+        ];
+        $sunglassShapes = [
+            ['name' => 'Aviator',   'param' => 'Aviator',   'img' => 'assets/lensora/images/shapes/sun-aviator.jpg'],
+            ['name' => 'Round',     'param' => 'Round',     'img' => 'assets/lensora/images/shapes/sun-round.jpg'],
+            ['name' => 'Rectangle', 'param' => 'Rectangle', 'img' => 'assets/lensora/images/shapes/sun-rectangle.jpg'],
+            ['name' => 'Cat Eye',   'param' => 'Cat-Eye',   'img' => 'assets/lensora/images/shapes/sun-cateye.jpg'],
+            ['name' => 'Geometric', 'param' => 'Geometric', 'img' => 'assets/lensora/images/shapes/sun-geometric.jpg'],
+            ['name' => 'Square',    'param' => 'Square',    'img' => 'assets/lensora/images/shapes/sun-square.jpg'],
+        ];
+        ?>
+
+        <h2 class="shape-subheading reveal">Explore eyeglasses by shape</h2>
+        <div class="shape-row-scroll reveal">
+            <?php foreach ($eyeglassShapes as $sh): ?>
+                <a href="<?= site_url('shop?category=spectacles&shape=' . urlencode($sh['param'])) ?>" class="shape-circle-item">
+                    <div class="shape-circle-disc">
+                        <img src="<?= base_url($sh['img']) ?>" alt="<?= esc($sh['name']) ?> Eyeglasses" loading="lazy">
+                    </div>
+                    <div class="shape-card-name"><?= esc($sh['name']) ?></div>
+                </a>
+            <?php endforeach; ?>
         </div>
-        <div class="row g-3 justify-content-center row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-7">
-            <?php
-            $svgs = [
-                'Rectangle'  => '<svg viewBox="0 0 110 38" fill="none"><rect x="4" y="6" width="44" height="24" rx="5" stroke="currentColor" stroke-width="3"/><rect x="62" y="6" width="44" height="24" rx="5" stroke="currentColor" stroke-width="3"/><path d="M48 15 Q55 10 62 15" stroke="currentColor" stroke-width="3"/></svg>',
-                'Square'     => '<svg viewBox="0 0 110 38" fill="none"><rect x="6" y="3" width="40" height="32" rx="6" stroke="currentColor" stroke-width="3"/><rect x="64" y="3" width="40" height="32" rx="6" stroke="currentColor" stroke-width="3"/><path d="M46 14 Q55 9 64 14" stroke="currentColor" stroke-width="3"/></svg>',
-                'Round'      => '<svg viewBox="0 0 110 38" fill="none"><circle cx="28" cy="19" r="15" stroke="currentColor" stroke-width="3"/><circle cx="82" cy="19" r="15" stroke="currentColor" stroke-width="3"/><path d="M43 17 Q55 11 67 17" stroke="currentColor" stroke-width="3"/></svg>',
-                'Aviator'    => '<svg viewBox="0 0 110 40" fill="none"><path d="M6 10 C6 5 46 4 47 14 C48 30 35 36 22 34 C9 32 5 22 6 10Z" stroke="currentColor" stroke-width="2.6"/><path d="M104 10 C104 5 64 4 63 14 C62 30 75 36 88 34 C101 32 105 22 104 10Z" stroke="currentColor" stroke-width="2.6"/><line x1="42" y1="8" x2="68" y2="8" stroke="currentColor" stroke-width="2.4"/><path d="M47 16 Q55 12 63 16" stroke="currentColor" stroke-width="2.4"/></svg>',
-                'Cat-Eye'    => '<svg viewBox="0 0 110 38" fill="none"><path d="M3 6 Q26 6 48 14 Q48 31 27 32 Q7 32 3 6Z" stroke="currentColor" stroke-width="3"/><path d="M107 6 Q84 6 62 14 Q62 31 83 32 Q103 32 107 6Z" stroke="currentColor" stroke-width="3"/><path d="M48 16 Q55 11 62 16" stroke="currentColor" stroke-width="3"/></svg>',
-                'Cat Eye'    => '<svg viewBox="0 0 110 38" fill="none"><path d="M3 6 Q26 6 48 14 Q48 31 27 32 Q7 32 3 6Z" stroke="currentColor" stroke-width="3"/><path d="M107 6 Q84 6 62 14 Q62 31 83 32 Q103 32 107 6Z" stroke="currentColor" stroke-width="3"/><path d="M48 16 Q55 11 62 16" stroke="currentColor" stroke-width="3"/></svg>',
-                'Geometric'  => '<svg viewBox="0 0 110 38" fill="none"><polygon points="15,6 39,6 49,19 39,32 15,32 5,19" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><polygon points="71,6 95,6 105,19 95,32 71,32 61,19" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M49 17 Q55 12 61 17" stroke="currentColor" stroke-width="2.8"/></svg>',
-                'Wayfarer'   => '<svg viewBox="0 0 110 38" fill="none"><path d="M5 10 Q27 4 48 12" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M105 10 Q83 4 62 12" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><rect x="6" y="10" width="41" height="22" rx="9" stroke="currentColor" stroke-width="2"/><rect x="63" y="10" width="41" height="22" rx="9" stroke="currentColor" stroke-width="2"/><line x1="47" y1="14" x2="63" y2="14" stroke="currentColor" stroke-width="2.5"/></svg>',
-                'Clubmaster' => '<svg viewBox="0 0 110 38" fill="none"><path d="M5 10 Q27 4 48 12" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M105 10 Q83 4 62 12" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><rect x="6" y="10" width="41" height="22" rx="9" stroke="currentColor" stroke-width="2"/><rect x="63" y="10" width="41" height="22" rx="9" stroke="currentColor" stroke-width="2"/><line x1="47" y1="14" x2="63" y2="14" stroke="currentColor" stroke-width="2.5"/></svg>',
-            ];
-            foreach ($shapes as $i => $sh): ?>
-                <div class="col reveal delay-<?= ($i % 5) + 1 ?>">
-                    <a href="<?= site_url('shop?shape=' . urlencode($sh['name'])) ?>" class="shape-card">
-                        <?= $svgs[$sh['name']] ?? $svgs['Rectangle'] ?>
-                        <div class="shape-card-name"><?= esc($sh['name']) ?></div>
-                        <div class="shape-card-hint"><?= esc($sh['hint']) ?></div>
-                    </a>
-                </div>
+
+        <h2 class="shape-subheading mt-4 reveal">Explore sunglasses by shape</h2>
+        <div class="shape-row-scroll reveal">
+            <?php foreach ($sunglassShapes as $sh): ?>
+                <a href="<?= site_url('shop?category=sunglasses&shape=' . urlencode($sh['param'])) ?>" class="shape-circle-item">
+                    <div class="shape-circle-disc">
+                        <img src="<?= base_url($sh['img']) ?>" alt="<?= esc($sh['name']) ?> Sunglasses" loading="lazy">
+                    </div>
+                    <div class="shape-card-name"><?= esc($sh['name']) ?></div>
+                </a>
             <?php endforeach; ?>
         </div>
     </div>
@@ -1026,6 +1043,31 @@ $contactBrands = [
         </div>
     </div>
 </section>
+
+<?php if (! empty($aeoFaqs)): ?>
+<!-- 15C. AEO STRUCTURED ANSWERS (Frequently Asked Questions) -->
+<section class="section-block bg-white">
+    <div class="container-xl-custom">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+            <div>
+                <div class="section-kicker">OptiVista Care &amp; Policies</div>
+                <h2 class="section-title mb-0">Frequently Asked Questions</h2>
+            </div>
+            <a href="<?= site_url('chatbot') ?>" class="section-link">Ask Optical Assistant <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-3">
+            <?php foreach ($aeoFaqs as $faq): ?>
+                <div class="col-md-6">
+                    <article class="p-3 p-md-4 rounded-4 border bg-light h-100">
+                        <h3 class="h6 fw-bold mb-2 text-dark"><?= esc($faq['question']) ?></h3>
+                        <p class="small text-secondary mb-0"><?= esc(str_replace('Optical Stop', 'OptiVista', (string) $faq['answer'])) ?></p>
+                    </article>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
 
 <!-- 16. FULL-BLEED BUY 1 GET 1 FREE CAMPAIGN BANNER (Final Closer Banner) -->
 <section class="pt-2 pb-0">

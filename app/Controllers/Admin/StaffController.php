@@ -248,4 +248,144 @@ class StaffController extends BaseController
 
         return redirect()->to(site_url('admin/staff'));
     }
+
+    /**
+     * FUNCTION: revoke()
+     *
+     * PURPOSE:
+     * Revokes or restores a staff employee's portal login & duty access immediately.
+     */
+    public function revoke(int $userId): RedirectResponse
+    {
+        $staff = $this->staffModel->findByUserId($userId);
+        if ($staff === null) {
+            throw PageNotFoundException::forPageNotFound('Staff account not found.');
+        }
+
+        if ($userId === (int) $this->session->get('user_id')) {
+            $this->setFlash('error', 'You cannot revoke your own active session.');
+
+            return redirect()->to(site_url('admin/staff'));
+        }
+
+        $userModel = new UserModel();
+        $userRow   = $userModel->find($userId);
+        $next      = ((int) ($userRow['is_active'] ?? 1) === 1) ? 0 : 1;
+
+        $userModel->update($userId, ['is_active' => $next]);
+        $this->staffModel->update((int) $staff['id'], ['is_on_duty' => $next]);
+
+        (new AuditLogModel())->logEvent(
+            (int) $this->session->get('user_id'),
+            $next === 1 ? 'staff_access_restored' : 'staff_access_revoked',
+            'user',
+            $userId,
+            'Staff ' . $staff['staff_code'] . ' access active=' . $next,
+            $this->request->getIPAddress(),
+            $this->request->getUserAgent()->getAgentString()
+        );
+
+        $this->setFlash('info', $next === 1 ? 'Staff portal access restored.' : 'Staff portal access & duty revoked.');
+
+        return redirect()->to(site_url('admin/staff'));
+    }
+
+    /**
+     * FUNCTION: delete()
+     *
+     * PURPOSE:
+     * Disables staff login and soft-deletes the employee record to Trash Bin.
+     */
+    public function delete(int $userId): RedirectResponse
+    {
+        $staff = $this->staffModel->findByUserId($userId);
+        if ($staff === null) {
+            $this->setFlash('error', 'Staff account not found.');
+
+            return redirect()->to(site_url('admin/staff'));
+        }
+
+        if ($userId === (int) $this->session->get('user_id')) {
+            $this->setFlash('error', 'Cannot delete currently signed-in account.');
+
+            return redirect()->to(site_url('admin/staff'));
+        }
+
+        $userModel = new UserModel();
+        $userModel->update($userId, ['is_active' => 0]);
+        $this->staffModel->update((int) $staff['id'], ['is_on_duty' => 0]);
+        $this->staffModel->delete((int) $staff['id']);
+        $userModel->delete($userId);
+
+        (new AuditLogModel())->logEvent(
+            (int) $this->session->get('user_id'),
+            'staff_trashed',
+            'staff_profile',
+            (int) $staff['id'],
+            'Moved staff ' . $staff['staff_code'] . ' to Trash Bin',
+            $this->request->getIPAddress(),
+            $this->request->getUserAgent()->getAgentString()
+        );
+
+        $this->setFlash('info', 'Staff "' . $staff['full_name'] . '" moved to Trash.');
+
+        return redirect()->to(site_url('admin/staff'));
+    }
+
+    /**
+     * FUNCTION: revokeService()
+     *
+     * PURPOSE:
+     * Revokes/cancels an active service or repair ticket cleanly.
+     */
+    public function revokeService(int $ticketId): RedirectResponse
+    {
+        $serviceModel = new ServiceModel();
+        $ticket       = $serviceModel->find($ticketId);
+        if ($ticket) {
+            $serviceModel->update($ticketId, [
+                'status'           => 'cancelled',
+                'resolution_notes' => 'Ticket revoked by Admin',
+            ]);
+            (new AuditLogModel())->logEvent(
+                (int) $this->session->get('user_id'),
+                'service_ticket_revoked',
+                'service_request',
+                $ticketId,
+                'Revoked service ticket ' . $ticket['ticket_number'],
+                $this->request->getIPAddress(),
+                $this->request->getUserAgent()->getAgentString()
+            );
+            $this->setFlash('info', 'Repair ticket ' . $ticket['ticket_number'] . ' revoked (cancelled).');
+        }
+
+        return redirect()->to(site_url('admin/staff'));
+    }
+
+    /**
+     * FUNCTION: deleteService()
+     *
+     * PURPOSE:
+     * Deletes a service/repair ticket permanently.
+     */
+    public function deleteService(int $ticketId): RedirectResponse
+    {
+        $serviceModel = new ServiceModel();
+        $ticket       = $serviceModel->find($ticketId);
+        if ($ticket) {
+            $serviceModel->delete($ticketId);
+            (new AuditLogModel())->logEvent(
+                (int) $this->session->get('user_id'),
+                'service_ticket_deleted',
+                'service_request',
+                $ticketId,
+                'Deleted service ticket ' . $ticket['ticket_number'],
+                $this->request->getIPAddress(),
+                $this->request->getUserAgent()->getAgentString()
+            );
+            $this->setFlash('info', 'Repair ticket ' . $ticket['ticket_number'] . ' deleted.');
+        }
+
+        return redirect()->to(site_url('admin/staff'));
+    }
 }

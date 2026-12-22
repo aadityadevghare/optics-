@@ -14,7 +14,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Service Temporarily Unavailable — OPTICAL STOP</title>
+    <title>Service Temporarily Unavailable — OptiVista</title>
     <link rel="stylesheet" href="<?= base_url('assets/css/main.css') ?>">
 </head>
 <body class="os-body os-error-body">

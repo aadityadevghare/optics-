@@ -65,14 +65,55 @@ class StoreController extends BaseController
 
         $stores = $this->storeModel->searchStores($q, $lat, $lng);
 
+        $storeItems = [];
+        foreach ($stores as $idx => $st) {
+            $storeItems[] = [
+                '@type'    => 'ListItem',
+                'position' => $idx + 1,
+                'item'     => [
+                    '@type'     => 'Optician',
+                    'name'      => str_replace('Optical Stop', 'OptiVista', (string) $st['name']),
+                    'url'       => site_url('stores?store=' . $st['id']),
+                    'telephone' => $st['phone'] ?? '',
+                    'image'     => base_url('assets/images/stores/indiranagar-flagship.jpg'),
+                    'address'   => [
+                        '@type'           => 'PostalAddress',
+                        'streetAddress'   => $st['address'] ?? '',
+                        'addressLocality' => $st['city'] ?? '',
+                        'postalCode'      => $st['pincode'] ?? '',
+                        'addressCountry'  => 'IN',
+                    ],
+                    'geo'       => [
+                        '@type'     => 'GeoCoordinates',
+                        'latitude'  => (float) ($st['latitude'] ?? 0),
+                        'longitude' => (float) ($st['longitude'] ?? 0),
+                    ],
+                    'aggregateRating' => [
+                        '@type'       => 'AggregateRating',
+                        'ratingValue' => (string) ($st['rating'] ?? '4.9'),
+                        'reviewCount' => (int) ($st['review_count'] ?? 100),
+                    ],
+                ],
+            ];
+        }
+
         return $this->renderView('stores/index', [
-            'pageTitle'     => 'Find a Store Near You & Book Free Eye Test — OPTICAL STOP',
-            'stores'        => $stores,
-            'searchArea'    => $q,
-            'hasGeo'        => $lat !== null && $lng !== null,
-            'userLat'       => $lat,
-            'userLng'       => $lng,
-            'selectedStore' => $selectedStore,
+            'pageTitle'       => 'Find a Store Near You & Book Free Eye Test — OptiVista',
+            'metaDescription' => 'Find ' . count($stores) . ' OptiVista retail optical studios across Bengaluru, Mumbai, Hyderabad, New Delhi & Pune. View Google Maps, hours & book a free optometrist eye test.',
+            'canonicalUrl'    => site_url('stores'),
+            'metaImage'       => base_url('assets/images/stores/indiranagar-flagship.jpg'),
+            'jsonLdSchemas'   => [[
+                '@context'        => 'https://schema.org',
+                '@type'           => 'ItemList',
+                'name'            => 'OptiVista Optical Studios',
+                'itemListElement' => $storeItems,
+            ]],
+            'stores'          => $stores,
+            'searchArea'      => $q,
+            'hasGeo'          => $lat !== null && $lng !== null,
+            'userLat'         => $lat,
+            'userLng'         => $lng,
+            'selectedStore'   => $selectedStore,
         ]);
     }
 

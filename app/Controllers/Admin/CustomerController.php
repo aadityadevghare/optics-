@@ -157,4 +157,72 @@ class CustomerController extends BaseController
 
         return redirect()->to(site_url('admin/customers/' . $customerId));
     }
+
+    /**
+     * FUNCTION: revoke()
+     *
+     * PURPOSE:
+     * Revokes or restores a customer's portal login access immediately (`users.is_active`).
+     */
+    public function revoke(int $customerId): RedirectResponse
+    {
+        $customer = $this->customerModel->findAdminCustomerById($customerId);
+        if ($customer === null) {
+            throw PageNotFoundException::forPageNotFound('Customer not found.');
+        }
+
+        $userId    = (int) $customer['user_id'];
+        $nextState = ((int) $customer['is_active'] === 1) ? 0 : 1;
+        (new \App\Models\UserModel())->update($userId, ['is_active' => $nextState]);
+
+        (new AuditLogModel())->logEvent(
+            (int) $this->session->get('user_id'),
+            $nextState === 1 ? 'customer_restored_access' : 'customer_access_revoked',
+            'customer',
+            $customerId,
+            'Customer ' . $customer['customer_code'] . ' access set active=' . $nextState,
+            $this->request->getIPAddress(),
+            $this->request->getUserAgent()->getAgentString()
+        );
+
+        $this->setFlash('info', $nextState === 1 ? 'Customer portal access restored.' : 'Customer portal access revoked.');
+
+        return redirect()->to(site_url('admin/customers'));
+    }
+
+    /**
+     * FUNCTION: delete()
+     *
+     * PURPOSE:
+     * Disables customer login and soft-deletes the customer record to Trash Bin.
+     */
+    public function delete(int $customerId): RedirectResponse
+    {
+        $customer = $this->customerModel->findAdminCustomerById($customerId);
+        if ($customer === null) {
+            $this->setFlash('error', 'Customer not found.');
+
+            return redirect()->to(site_url('admin/customers'));
+        }
+
+        $userId    = (int) $customer['user_id'];
+        $userModel = new \App\Models\UserModel();
+        $userModel->update($userId, ['is_active' => 0]);
+        $this->customerModel->delete($customerId);
+        $userModel->delete($userId);
+
+        (new AuditLogModel())->logEvent(
+            (int) $this->session->get('user_id'),
+            'customer_trashed',
+            'customer',
+            $customerId,
+            'Moved customer ' . $customer['customer_code'] . ' to Trash Bin',
+            $this->request->getIPAddress(),
+            $this->request->getUserAgent()->getAgentString()
+        );
+
+        $this->setFlash('info', 'Customer "' . $customer['full_name'] . '" moved to Trash.');
+
+        return redirect()->to(site_url('admin/customers'));
+    }
 }

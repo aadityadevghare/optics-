@@ -59,12 +59,47 @@
 .lk-logo {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+.lk-logo svg.ov-monogram-svg,
+.ov-monogram-svg {
+    width: 52px;
+    height: 34px;
     flex-shrink: 0;
 }
-.lk-logo svg {
-    width: 44px;
-    height: 24px;
+.ov-logo-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1;
+}
+.ov-wordmark-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.ov-wordmark {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #081d42;
+    line-height: 1;
+}
+.ov-tagline {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #526473;
+    line-height: 1;
+}
+.ov-logo-lockup.is-dark .ov-wordmark {
+    color: #ffffff;
+}
+.ov-logo-lockup.is-dark .ov-tagline {
+    color: #a9c7e2;
 }
 
 .lk-nav-list {
@@ -687,4 +722,16 @@
 @media (max-width: 991px) {
     .lk-hero-corner-tag { display: none; }
     .lk-bento-card { height: 300px; }
+}
+@media (max-width: 575px) {
+    .lk-navbar { gap: 8px; height: 60px; }
+    .lk-logo svg.ov-monogram-svg,
+    .ov-monogram-svg { width: 38px; height: 25px; }
+    .ov-logo-lockup { gap: 7px; }
+    .ov-wordmark { font-size: 17px; }
+    .ov-tagline { font-size: 7.2px; letter-spacing: 0.12em; }
+    .lk-actions { gap: 4px; }
+    .lk-icon-btn { width: 34px; height: 34px; font-size: 15px; }
+    .os-chatbot-dock { right: 12px; bottom: 12px; }
+    .os-chatbot-pill { padding: 0.5rem 0.85rem; font-size: 0.78rem; }
 }

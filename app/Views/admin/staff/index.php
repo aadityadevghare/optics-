@@ -26,8 +26,21 @@ $errors = session()->getFlashdata('errors') ?? [];
                         <td><code><?= esc($st['staff_code']) ?></code></td>
                         <td><strong><?= esc($st['full_name']) ?></strong><br><small class="os-muted"><?= esc($st['designation']) ?> (<?= esc($st['email']) ?>)</small></td>
                         <td><?= esc((string) $st['orders_handled']) ?> bills<br><small><?= esc(format_inr($st['sales_total'], false)) ?></small></td>
-                        <td><span class="os-badge <?= (int) $st['is_active'] === 1 ? 'os-badge-success' : 'os-badge-danger' ?>"><?= (int) $st['is_active'] === 1 ? 'Active' : 'Disabled' ?></span></td>
-                        <td><a href="<?= site_url('admin/staff/edit/' . $st['user_id']) ?>" class="os-btn os-btn-outline os-btn-sm">Edit &amp; Perms</a></td>
+                        <td><span class="os-badge <?= (int) $st['is_active'] === 1 ? 'os-badge-success' : 'os-badge-danger' ?>"><?= (int) $st['is_active'] === 1 ? 'Active' : 'Revoked' ?></span></td>
+                        <td>
+                            <div class="os-action-row">
+                                <a href="<?= site_url('admin/hrms/staff/' . $st['user_id']) ?>" class="os-btn os-btn-primary os-btn-sm">HRMS Dossier</a>
+                                <a href="<?= site_url('admin/staff/edit/' . $st['user_id']) ?>" class="os-btn os-btn-outline os-btn-sm">Edit &amp; Perms</a>
+                                <form action="<?= site_url('admin/staff/revoke/' . $st['user_id']) ?>" method="post" class="os-inline-form">
+                                    <?= csrf_field() ?>
+                                    <button type="submit" class="os-btn os-btn-warn os-btn-sm"><?= (int) $st['is_active'] === 1 ? 'Revoke' : 'Restore Access' ?></button>
+                                </form>
+                                <form action="<?= site_url('admin/staff/delete/' . $st['user_id']) ?>" method="post" class="os-inline-form">
+                                    <?= csrf_field() ?>
+                                    <button type="submit" class="os-btn os-btn-danger os-btn-sm">Trash</button>
+                                </form>
+                            </div>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
@@ -101,6 +114,18 @@ $errors = session()->getFlashdata('errors') ?? [];
                                 </div>
                                 <input type="text" name="resolution_notes" class="os-input" value="<?= esc($req['resolution_notes'] ?? '') ?>" placeholder="Service / completion notes">
                             </form>
+                            <div class="os-action-row os-mt-sm">
+                                <?php if ($req['status'] !== 'cancelled'): ?>
+                                    <form action="<?= site_url('admin/services/revoke/' . $req['id']) ?>" method="post" class="os-inline-form">
+                                        <?= csrf_field() ?>
+                                        <button type="submit" class="os-btn os-btn-warn os-btn-sm">Revoke Ticket</button>
+                                    </form>
+                                <?php endif; ?>
+                                <form action="<?= site_url('admin/services/delete/' . $req['id']) ?>" method="post" class="os-inline-form">
+                                    <?= csrf_field() ?>
+                                    <button type="submit" class="os-btn os-btn-danger os-btn-sm">Trash Ticket</button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 <?php endforeach; ?>

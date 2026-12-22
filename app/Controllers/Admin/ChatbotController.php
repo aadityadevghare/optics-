@@ -133,6 +133,47 @@ class ChatbotController extends BaseController
     }
 
     /**
+     * FUNCTION: updateFaq()
+     *
+     * PURPOSE:
+     * Updates an existing chatbot FAQ category, question, keywords, and answer inline.
+     */
+    public function updateFaq(int $faqId): RedirectResponse
+    {
+        $rules = [
+            'category' => 'required|in_list[store_info,product_info,membership,offers,delivery,policies,navigation,services]',
+            'question' => 'required|min_length[5]|max_length[255]',
+            'keywords' => 'required|min_length[2]|max_length[255]',
+            'answer'   => 'required|min_length[10]|max_length[2000]',
+        ];
+
+        if (! $this->validate($rules)) {
+            return redirect()->back()->with('errors', $this->validator->getErrors());
+        }
+
+        $this->chatbotModel->update($faqId, [
+            'category' => (string) $this->request->getPost('category'),
+            'question' => trim((string) $this->request->getPost('question')),
+            'keywords' => strtolower(trim((string) $this->request->getPost('keywords'))),
+            'answer'   => trim((string) $this->request->getPost('answer')),
+        ]);
+
+        (new AuditLogModel())->logEvent(
+            (int) $this->session->get('user_id'),
+            'chatbot_faq_updated',
+            'chatbot_faq',
+            $faqId,
+            'Updated FAQ #' . $faqId,
+            $this->request->getIPAddress(),
+            $this->request->getUserAgent()->getAgentString()
+        );
+
+        $this->setFlash('success', 'Chatbot FAQ entry updated.');
+
+        return redirect()->to(site_url('admin/chatbot'));
+    }
+
+    /**
      * FUNCTION: deleteFaq()
      *
      * PURPOSE:
