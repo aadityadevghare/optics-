@@ -64,6 +64,8 @@ $mmSpec    = ! empty($product['temple_length_mm'])
         <?php if (($product['category_slug'] ?? '') !== 'contact-lenses'): ?>
             <span class="os-badge-tryon-tag">Camera Fit</span>
             <span class="os-badge-360-tag">360&deg; 3D</span>
+        <?php else: ?>
+            <span class="os-badge-tryon-tag">Lens Try-On</span>
         <?php endif; ?>
     </a>
 

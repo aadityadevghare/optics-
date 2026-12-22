@@ -232,9 +232,14 @@ class HomeController extends BaseController
             $db->initialize();
 
             if ($db->connID !== false && $db->connID !== null) {
-                $query     = $db->query('SELECT DATABASE() AS active_db');
-                $row       = $query ? $query->getRowArray() : null;
-                $activeDb  = $row['active_db'] ?? 'unknown';
+                $driver = $db->DBDriver ?? '';
+                if (stripos($driver, 'SQLite') !== false) {
+                    $activeDb = (string) ($db->database ?? 'sqlite');
+                } else {
+                    $query    = $db->query('SELECT DATABASE() AS active_db');
+                    $row      = $query ? $query->getRowArray() : null;
+                    $activeDb = $row['active_db'] ?? 'unknown';
+                }
                 $dbOk      = true;
                 $dbStatus  = 'Connected';
                 $dbMessage = 'Connected to schema `' . $activeDb . '`.';

@@ -926,8 +926,8 @@ $contactBrands = [
                             <i class="bi bi-stars"></i>
                             <?= $cp['discount_type'] === 'percent' ? (int) $cp['discount_value'] . '% Instant Off' : 'Flat ₹' . number_format((float) $cp['discount_value']) . ' Off' ?>
                         </span>
-                        <h4 class="text-white fw-bold mb-2"><?= esc($cp['description']) ?></h4>
-                        <p class="small text-white-50 mb-0">Valid on orders above ₹<?= number_format((float) $cp['min_order']) ?></p>
+                        <h4 class="text-white fw-bold mb-2"><?= esc($cp['description'] ?? ($cp['title'] ?? 'Special Member Offer')) ?></h4>
+                        <p class="small text-white-50 mb-0">Valid on orders above ₹<?= number_format((float) ($cp['min_order'] ?? ($cp['min_order_amount'] ?? 0))) ?></p>
                         <div class="lk-offer-divider"></div>
                         <div class="mt-auto">
                             <button type="button" class="lk-code-chip" data-copy-code="<?= esc($cp['code']) ?>" title="Click to copy promo code">

@@ -1,0 +1,1048 @@
+/* ==========================================================================
+   OptiVista / Optical Stop — Client Showcase Presentation
+   Design Direction: Clean Light Ecommerce Showcase + Realistic Device Mockups
+   Agency Branding: DRISHYA SOLUTIONS – TRANSFORMING BUSINESS DIGITALLY
+   ========================================================================== */
+
+:root {
+    --pres-bg: #ffffff;
+    --pres-surface: #f4f7fb;
+    --pres-surface-2: #edf2f9;
+    --pres-ink: #0f172a;
+    --pres-muted: #526075;
+    --pres-blue: #1c5df0;
+    --pres-blue-dark: #1344b8;
+    --pres-blue-soft: #eaf1ff;
+    --pres-border: #e2e8f0;
+    --pres-radius: 18px;
+    --ease-morph: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    background: #eef2f7;
+    color: var(--pres-ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+}
+
+/* Stage & 16:9 Scaled Deck Container */
+.pres-viewport {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 20% 20%, #f8fafd 0%, #e7edf6 100%);
+    padding: 12px;
+}
+
+.pres-stage {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    aspect-ratio: 16 / 9;
+    max-height: calc(100vh - 24px);
+    background: var(--pres-bg);
+    border-radius: 20px;
+    box-shadow:
+        0 30px 70px rgba(15, 23, 42, 0.14),
+        0 4px 18px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+/* Subtle ambient background geometry */
+.pres-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 88% 12%, rgba(28, 93, 240, 0.05) 0%, transparent 42%),
+        radial-gradient(circle at 8% 92%, rgba(28, 93, 240, 0.04) 0%, transparent 38%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ==========================================================================
+   Top-Right Fixed Agency Logo (Exact Drishya Solutions Brand Lockup)
+   ========================================================================== */
+.drishya-corner {
+    position: absolute;
+    top: 18px;
+    right: 26px;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 12px;
+    padding: 6px 10px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.drishya-corner img {
+    height: 52px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* Top-Left Subtle Product Badge */
+.slide-brand-pill {
+    position: absolute;
+    top: 22px;
+    left: 44px;
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--pres-ink);
+    letter-spacing: 0.02em;
+}
+
+.slide-brand-pill img {
+    height: 24px;
+    width: auto;
+}
+
+.slide-brand-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--pres-blue);
+}
+
+.slide-category-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--pres-blue);
+    background: var(--pres-blue-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+/* ==========================================================================
+   Slide Lifecycle & Morph Transitions
+   ========================================================================== */
+.slide {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    padding: 86px 48px 54px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(36px) scale(0.975);
+    transition:
+        opacity 0.65s var(--ease-morph),
+        transform 0.7s var(--ease-morph),
+        visibility 0.7s;
+    background: transparent;
+}
+
+.slide.is-prev {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-36px) scale(0.97);
+}
+
+.slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0) scale(1);
+    z-index: 20;
+}
+
+.slide-soft-bg {
+    background: linear-gradient(180deg, #ffffff 0%, #f5f8fd 100%);
+}
+
+/* Typography Hierarchy */
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--pres-blue);
+    margin-bottom: 10px;
+}
+
+.h-display {
+    font-size: clamp(28px, 3.1vw, 44px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: var(--pres-ink);
+}
+
+.h-subdisplay {
+    font-size: clamp(24px, 2.4vw, 35px);
+    font-weight: 800;
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    color: var(--pres-ink);
+}
+
+.hl-blue {
+    color: var(--pres-blue);
+}
+
+.lead {
+    font-size: clamp(13.5px, 1.18vw, 16.5px);
+    line-height: 1.55;
+    color: var(--pres-muted);
+    margin-top: 12px;
+    max-width: 560px;
+}
+
+/* ==========================================================================
+   Progressive Reveal Animations (Triggered when .slide.is-active)
+   ========================================================================== */
+.reveal-item {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s var(--ease-morph), transform 0.65s var(--ease-morph);
+}
+
+.slide.is-active .reveal-item {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide.is-active .d-1 { transition-delay: 0.1s; }
+.slide.is-active .d-2 { transition-delay: 0.22s; }
+.slide.is-active .d-3 { transition-delay: 0.34s; }
+.slide.is-active .d-4 { transition-delay: 0.46s; }
+.slide.is-active .d-5 { transition-delay: 0.58s; }
+
+/* Device Entrance Animation */
+.device-enter {
+    opacity: 0;
+    transform: translateY(28px) scale(0.95);
+    transition: opacity 0.75s var(--ease-morph) 0.18s, transform 0.85s var(--ease-morph) 0.18s;
+}
+
+.slide.is-active .device-enter {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.device-enter-delay {
+    opacity: 0;
+    transform: translateY(36px) scale(0.94);
+    transition: opacity 0.8s var(--ease-morph) 0.36s, transform 0.9s var(--ease-morph) 0.36s;
+}
+
+.slide.is-active .device-enter-delay {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+@keyframes subtleZoom {
+    0%   { transform: scale(1); }
+    100% { transform: scale(1.035); }
+}
+
+.slide.is-active .screen-zoom {
+    animation: subtleZoom 13s ease-in-out infinite alternate;
+    transform-origin: center top;
+}
+
+/* ==========================================================================
+   Realistic Device Mockups (Pure CSS3: Laptop, Desktop, Smartphone)
+   ========================================================================== */
+
+/* 1. Realistic Laptop Mockup */
+.laptop-mockup {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    filter: drop-shadow(0 24px 44px rgba(15, 23, 42, 0.22));
+}
+
+.laptop-lid {
+    position: relative;
+    background: linear-gradient(145deg, #1b2230 0%, #0f141e 100%);
+    border-radius: 18px 18px 6px 6px;
+    padding: 13px 13px 16px;
+    border: 1.5px solid #334155;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.laptop-cam {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2b384e;
+    box-shadow: inset 0 0 2px #000;
+}
+
+.laptop-screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: #ffffff;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.laptop-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+/* Glare reflection sheen across device glass */
+.laptop-screen::after,
+.monitor-screen::after,
+.phone-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.09) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.laptop-base {
+    position: relative;
+    height: 14px;
+    width: 108%;
+    left: -4%;
+    background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 55%, #94a3b8 100%);
+    border-radius: 2px 2px 12px 12px;
+    box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.7);
+}
+
+.laptop-notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 5px;
+    background: #94a3b8;
+    border-radius: 0 0 6px 6px;
+}
+
+/* 2. Realistic Desktop Studio Monitor Mockup */
+.monitor-mockup {
+    position: relative;
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    filter: drop-shadow(0 24px 44px rgba(15, 23, 42, 0.2));
+}
+
+.monitor-frame {
+    background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+    padding: 12px 12px 18px;
+    border-radius: 16px;
+    border: 1.5px solid #334155;
+}
+
+.monitor-screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.monitor-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+.monitor-stand-neck {
+    width: 82px;
+    height: 30px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #94a3b8 0%, #cbd5e1 65%, #e2e8f0 100%);
+}
+
+.monitor-stand-foot {
+    width: 190px;
+    height: 8px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 100%);
+    border-radius: 4px 4px 2px 2px;
+}
+
+/* 3. Realistic Smartphone Mockup */
+.phone-mockup {
+    position: relative;
+    width: 210px;
+    padding: 9px;
+    border-radius: 34px;
+    background: linear-gradient(145deg, #1e293b 0%, #090d16 100%);
+    border: 2px solid #475569;
+    box-shadow:
+        0 26px 48px rgba(15, 23, 42, 0.26),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.phone-island {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 62px;
+    height: 14px;
+    border-radius: 999px;
+    background: #090d16;
+    z-index: 5;
+}
+
+.phone-screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 19.2;
+    background: #ffffff;
+    border-radius: 26px;
+    overflow: hidden;
+}
+
+.phone-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+/* ==========================================================================
+   Slide Layout Grids
+   ========================================================================== */
+.grid-split {
+    display: grid;
+    grid-template-columns: 0.92fr 1.18fr;
+    gap: 38px;
+    align-items: center;
+    width: 100%;
+}
+
+.grid-split-reverse {
+    display: grid;
+    grid-template-columns: 1.18fr 0.92fr;
+    gap: 38px;
+    align-items: center;
+    width: 100%;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+/* Slide 1 Hero Composition */
+.hero-devices {
+    position: relative;
+    padding-right: 44px;
+}
+
+.hero-phone-float {
+    position: absolute;
+    right: 0;
+    bottom: -14px;
+    width: 175px;
+    z-index: 25;
+}
+
+.product-strip {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.product-mini-card {
+    flex: 1;
+    background: var(--pres-surface);
+    border: 1px solid var(--pres-border);
+    border-radius: 14px;
+    padding: 8px;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.product-mini-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--pres-blue);
+}
+
+.product-mini-card img {
+    width: 100%;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #fff;
+    margin-bottom: 6px;
+}
+
+.product-mini-card span {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--pres-ink);
+}
+
+.cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1.5px solid transparent;
+}
+
+.pill-btn-primary {
+    background: var(--pres-blue);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(28, 93, 240, 0.25);
+}
+
+.pill-btn-light {
+    background: #fff;
+    color: var(--pres-ink);
+    border-color: var(--pres-border);
+}
+
+/* Feature Cards & Callout Pills */
+.feat-card {
+    background: #ffffff;
+    border: 1px solid var(--pres-border);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.feat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--pres-blue-soft);
+    color: var(--pres-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.feat-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.feat-card h4 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--pres-ink);
+    margin-bottom: 4px;
+}
+
+.feat-card p {
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: var(--pres-muted);
+}
+
+.checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--pres-ink);
+    background: var(--pres-surface);
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--pres-border);
+}
+
+.check-dot {
+    flex: 0 0 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--pres-blue);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+}
+
+/* Full-Width Laptop Showcase (Slide 3) */
+.center-header {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 18px;
+}
+
+.center-header .lead {
+    margin: 8px auto 0;
+}
+
+.chip-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.info-chip {
+    background: #fff;
+    border: 1px solid var(--pres-border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--pres-ink);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.info-chip strong {
+    color: var(--pres-blue);
+}
+
+/* Dual Layered Screen Cards (Slide 4 Try-On & Slide 9 POS/Barcode) */
+.dual-screen-stack {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.browser-card {
+    background: #ffffff;
+    border: 1px solid var(--pres-border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.11);
+}
+
+.browser-bar {
+    height: 26px;
+    background: #f1f5f9;
+    border-bottom: 1px solid var(--pres-border);
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.b-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #cbd5e1;
+}
+
+.browser-url {
+    margin-left: 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--pres-muted);
+}
+
+.browser-body {
+    overflow: hidden;
+    aspect-ratio: 16 / 9.4;
+}
+
+.browser-body img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+/* Mobile 3-Phone Showcase (Slide 5) */
+.phones-trio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 10px;
+}
+
+.phone-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.phone-col.is-center .phone-mockup {
+    width: 230px;
+    transform: translateY(-6px);
+}
+
+.phone-caption {
+    text-align: center;
+}
+
+.phone-caption strong {
+    display: block;
+    font-size: 13.5px;
+    color: var(--pres-ink);
+}
+
+.phone-caption small {
+    font-size: 11.5px;
+    color: var(--pres-muted);
+}
+
+/* Admin Dashboard Showcase + KPI Floating Strips (Slide 7 & 8) */
+.dashboard-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.45fr 0.72fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.kpi-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.kpi-card {
+    background: #ffffff;
+    border: 1px solid var(--pres-border);
+    border-left: 4px solid var(--pres-blue);
+    border-radius: 14px;
+    padding: 13px 16px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+}
+
+.kpi-card small {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--pres-blue);
+}
+
+.kpi-card strong {
+    display: block;
+    font-size: 15px;
+    color: var(--pres-ink);
+    margin: 2px 0 3px;
+}
+
+.kpi-card span {
+    font-size: 12px;
+    color: var(--pres-muted);
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   Workflow Diagram (Slide 2) with Animated Connectors
+   ========================================================================== */
+.workflow-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-top: 26px;
+    padding: 20px 0;
+}
+
+.workflow-line-svg {
+    position: absolute;
+    top: 56px;
+    left: 8%;
+    width: 84%;
+    height: 18px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes flowDash {
+    to {
+        stroke-dashoffset: -48;
+    }
+}
+
+.flow-path {
+    stroke: var(--pres-blue);
+    stroke-width: 3;
+    stroke-dasharray: 8 8;
+    fill: none;
+    animation: flowDash 1.6s linear infinite;
+}
+
+.wf-node {
+    position: relative;
+    z-index: 5;
+    background: #ffffff;
+    border: 1.5px solid var(--pres-border);
+    border-radius: 18px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.05);
+}
+
+.wf-step-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    margin: 0 auto 12px;
+    background: var(--pres-blue);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 18px rgba(28, 93, 240, 0.25);
+}
+
+.wf-step-num svg {
+    width: 22px;
+    height: 22px;
+}
+
+.wf-node h4 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--pres-ink);
+    margin-bottom: 6px;
+}
+
+.wf-node p {
+    font-size: 12px;
+    color: var(--pres-muted);
+    line-height: 1.45;
+}
+
+.wf-tag {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--pres-blue);
+    background: var(--pres-blue-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+/* Closing Slide (Slide 12) */
+.closing-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 38px;
+    align-items: center;
+}
+
+.closing-agency-card {
+    background: #ffffff;
+    border: 1px solid var(--pres-border);
+    border-radius: 22px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 22px 50px rgba(15, 23, 42, 0.08);
+}
+
+.closing-agency-card img.agency-main-logo {
+    height: 118px;
+    width: auto;
+    margin: 0 auto 14px;
+    display: block;
+    object-fit: contain;
+}
+
+/* ==========================================================================
+   Floating Presentation Control Bar
+   ========================================================================== */
+.pres-controls {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 999px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+    font-size: 12.5px;
+}
+
+.ctrl-btn {
+    border: none;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.ctrl-btn:hover,
+.ctrl-btn.is-on {
+    background: var(--pres-blue);
+}
+
+.ctrl-dots {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 4px;
+}
+
+.ctrl-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: width 0.25s ease, background 0.25s ease;
+}
+
+.ctrl-dot.is-active {
+    width: 22px;
+    border-radius: 999px;
+    background: #60a5fa;
+}
+
+.ctrl-counter {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    min-width: 44px;
+    text-align: center;
+    color: #cbd5e1;
+}
+
+/* ==========================================================================
+   Print / Save to PDF Support (All 12 Slides Rendered Sequentially 16:9)
+   ========================================================================== */
+@page {
+    size: 1440px 810px;
+    margin: 0;
+}
+
+@media print {
+    html,
+    body {
+        overflow: visible !important;
+        background: #fff !important;
+        width: 1440px !important;
+        height: auto !important;
+    }
+
+    .pres-controls {
+        display: none !important;
+    }
+
+    .pres-viewport {
+        display: block !important;
+        padding: 0 !important;
+        width: 1440px !important;
+        height: auto !important;
+        background: #fff !important;
+    }
+
+    .pres-stage {
+        max-width: none !important;
+        max-height: none !important;
+        aspect-ratio: auto !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+    }
+
+    .slide {
+        position: relative !important;
+        width: 1440px !important;
+        height: 810px !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        page-break-after: always !important;
+        break-after: page !important;
+    }
+
+    .reveal-item,
+    .device-enter,
+    .device-enter-delay {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

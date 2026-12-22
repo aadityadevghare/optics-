@@ -2755,6 +2755,46 @@ html {
     flex-wrap: wrap;
 }
 
+.os-lens-tint-bar {
+    margin-top: 0.65rem;
+    padding: 0.55rem 0.75rem;
+    background: #f8fafc;
+    border: 1px solid var(--os-border);
+    border-radius: var(--os-radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.os-lens-swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.62rem;
+    border-radius: 999px;
+    border: 1px solid var(--os-border);
+    background: #ffffff;
+    color: var(--os-navy);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.os-lens-swatch.is-active {
+    border-color: var(--os-navy);
+    background: #eef6ff;
+}
+
+.os-lens-swatch-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 23, 42, 0.22);
+    display: inline-block;
+}
+
 .os-size-pills {
     display: flex;
     align-items: center;

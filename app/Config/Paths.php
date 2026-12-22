@@ -87,4 +87,17 @@ class Paths
      * value - the directory should not be publicly accessible.
      */
     public string $envDirectory = __DIR__ . '/../../';
+    public function __construct()
+    {
+        if (getenv('VERCEL') || getenv('VERCEL_ENV')) {
+            $tmpWritable = '/tmp/optivista_writable';
+            foreach (['cache', 'debugbar', 'hrms_docs', 'logs', 'prescriptions', 'session', 'uploads'] as $sub) {
+                $dir = $tmpWritable . '/' . $sub;
+                if (! is_dir($dir)) {
+                    @mkdir($dir, 0775, true);
+                }
+            }
+            $this->writableDirectory = $tmpWritable;
+        }
+    }
 }

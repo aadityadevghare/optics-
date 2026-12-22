@@ -217,6 +217,39 @@ class Database extends Config
         // we don't overwrite live data on accident.
         if (ENVIRONMENT === 'testing') {
             $this->defaultGroup = 'tests';
+            return;
+        }
+
+        // On Vercel Container Runtime without an external MySQL/Postgres host env,
+        // fall back cleanly to the pre-migrated SQLite demo database in /tmp.
+        if ((getenv('VERCEL') || getenv('VERCEL_ENV')) && ! getenv('database.default.hostname') && ! getenv('DB_HOST')) {
+            $this->default = [
+                'DSN'         => '',
+                'hostname'    => '',
+                'username'    => '',
+                'password'    => '',
+                'database'    => getenv('VERCEL_SQLITE_PATH') ?: '/tmp/optivista.sqlite',
+                'DBDriver'    => 'SQLite3',
+                'DBPrefix'    => '',
+                'pConnect'    => false,
+                'DBDebug'     => false,
+                'charset'     => 'utf8',
+                'DBCollat'    => '',
+                'swapPre'     => '',
+                'encrypt'     => false,
+                'compress'    => false,
+                'strictOn'    => false,
+                'failover'    => [],
+                'port'        => 3306,
+                'foreignKeys' => true,
+                'busyTimeout' => 2500,
+                'synchronous' => null,
+                'dateFormat'  => [
+                    'date'     => 'Y-m-d',
+                    'datetime' => 'Y-m-d H:i:s',
+                    'time'     => 'H:i:s',
+                ],
+            ];
         }
     }
 }

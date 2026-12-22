@@ -1,0 +1,40 @@
+# OptiVista / Optical Stop — Root cPanel & Shared Hosting Security + Rewrite Rules
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    Options +FollowSymLinks
+    RewriteEngine On
+
+    # 1. Block direct HTTP access to private framework, config, env, vendor, SQL, and writable files
+    RewriteRule ^(?:app|writable|tests|docs|build|vendor)(?:/|$) - [F,L,NC]
+    RewriteRule ^(?:\.env|\.git|env|spark|composer\.(?:json|lock)|phpunit|preload\.php|README\.md|.*\.sql$) - [F,L,NC]
+
+    # 2. Serve existing static public assets transparently when DocumentRoot is project root
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^((?:assets|presentation)/.+|favicon\.ico|robots\.txt)$ public/$1 [L]
+
+    # 3. Route all non-file application requests through root front controller index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^([\s\S]*)$ index.php/$1 [L,NC,QSA]
+
+    # Pass Authorization header through Apache CGI/FastCGI on cPanel
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
+
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule !mod_rewrite.c>
+    ErrorDocument 404 index.php
+</IfModule>
+
+ServerSignature Off

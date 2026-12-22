@@ -35,7 +35,7 @@ class App extends BaseConfig
      *
      * E.g., http://example.com/
      */
-    public string $baseURL = 'http://localhost:8085/';
+    public string $baseURL = 'http://localhost/optivista/';
 
     /**
      * Allowed Hostnames in the Site URL other than the hostname in the baseURL.
@@ -55,19 +55,32 @@ class App extends BaseConfig
     {
         parent::__construct();
 
-        if (! is_cli() && ! empty($_SERVER['HTTP_HOST'])) {
+        // Dynamically resolve live HTTP/HTTPS domain & optional subfolder on shared hosting
+        // (cPanel / HostingSpell), tunnels, LAN IPs, or local XAMPP ports unless in PHPUnit.
+        if (! is_cli() && ENVIRONMENT !== 'testing' && ! empty($_SERVER['HTTP_HOST'])) {
             $rawHost = strtolower(trim((string) ($_SERVER['HTTP_X_FORWARDED_HOST'] ?? $_SERVER['HTTP_HOST'])));
             $host    = explode(',', $rawHost)[0];
-            $isHttps = (! empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-                || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
 
-            $isLocal  = (bool) preg_match('/^(localhost|127\.0\.0\.1|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3})(:\d{2,5})?$/', $host);
+            $cfVisitor = (string) ($_SERVER['HTTP_CF_VISITOR'] ?? '');
+            $isHttps   = (! empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off')
+                || ((int) ($_SERVER['SERVER_PORT'] ?? 80) === 443)
+                || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https'
+                || str_contains(strtolower($cfVisitor), '"https"');
+
+            // Detect subfolder deployment (e.g. /optivista/) while stripping /public or /index.php
+            $scriptName = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? ''));
+            $baseDir    = preg_replace('#/(?:public/)?index\.php$#i', '', $scriptName);
+            $baseDir    = rtrim((string) $baseDir, '/');
+            $basePath   = $baseDir !== '' ? $baseDir . '/' : '/';
+
+            $envHost  = strtolower((string) (parse_url($this->baseURL, PHP_URL_HOST) ?? ''));
+            $isLocal  = in_array($envHost, ['', 'localhost', '127.0.0.1'], true);
             $isTunnel = (bool) preg_match('/^([a-z0-9-]+\.)+(lhr\.life|localhost\.run|loca\.lt|trycloudflare\.com|serveo\.net|serveousercontent\.com|pinggy-free\.link|pinggy\.net|pinggy\.link)$/', $host);
 
-            if ($isLocal || $isTunnel) {
-                $scheme        = ($isHttps || $isTunnel) ? 'https' : 'http';
-                $this->baseURL = $scheme . '://' . $host . '/';
-                $this->allowedHostnames[] = $host;
+            if ($isLocal || $isTunnel || $envHost !== preg_replace('/:\d+$/', '', $host)) {
+                $scheme                 = ($isHttps || $isTunnel) ? 'https' : 'http';
+                $this->baseURL          = $scheme . '://' . $host . $basePath;
+                $this->allowedHostnames = array_values(array_unique(array_merge($this->allowedHostnames, [$host])));
             }
         }
     }
