@@ -1,0 +1,677 @@
+/* ==========================================================================
+   LENSORA Commercial Polish Layer
+   Horizontal Trending Carousel, Top Categories Image Tiles, View Collections,
+   Shop by Gender, Offers, Verified Reviews & Hover Angle Product Swap
+   ========================================================================== */
+
+/* Hover Alternate Product Angle Crossfade */
+.product-card-media.has-hover-img .prod-img-primary {
+    position: relative;
+    z-index: 1;
+    transition: opacity 380ms ease, transform 550ms var(--ease-smooth);
+}
+.product-card-media.has-hover-img .prod-img-hover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    z-index: 1;
+    transform: scale(1.04);
+    transition: opacity 420ms ease, transform 600ms var(--ease-smooth);
+}
+.product-card:hover .product-card-media.has-hover-img .prod-img-primary {
+    opacity: 0;
+}
+.product-card:hover .product-card-media.has-hover-img .prod-img-hover {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+/* Horizontal Scrollable #Trending Campaign Carousel */
+.lk-carousel-shell {
+    position: relative;
+}
+.lk-campaign-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding: 4px 2px 14px;
+    scrollbar-width: none;
+}
+.lk-campaign-track::-webkit-scrollbar {
+    display: none;
+}
+.lk-campaign-slide {
+    flex: 0 0 calc(25% - 15px);
+    min-width: 268px;
+    scroll-snap-align: start;
+}
+@media (max-width: 1199px) {
+    .lk-campaign-slide { flex: 0 0 calc(33.333% - 14px); }
+}
+@media (max-width: 767px) {
+    .lk-campaign-slide { flex: 0 0 78%; min-width: 240px; }
+}
+.lk-track-arrow {
+    position: absolute;
+    top: 44%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--border-light);
+    color: var(--lk-navy);
+    box-shadow: 0 8px 24px rgba(8, 13, 32, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    z-index: 12;
+    cursor: pointer;
+    transition: all 200ms ease;
+}
+.lk-track-arrow:hover {
+    background: var(--lk-navy);
+    color: #fff;
+    border-color: var(--lk-navy);
+}
+.lk-track-arrow.prev { left: -16px; }
+.lk-track-arrow.next { right: -16px; }
+@media (max-width: 991px) {
+    .lk-track-arrow { display: none; }
+}
+
+/* Top Categories — Clean Image-Based Product Tiles (no emojis/generic icons) */
+.lk-topcat-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 18px;
+}
+@media (max-width: 991px) {
+    .lk-topcat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 575px) {
+    .lk-topcat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+.lk-topcat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 260ms var(--ease-smooth);
+}
+.lk-topcat-card:hover {
+    transform: translateY(-5px);
+}
+.lk-topcat-thumb {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: 18px;
+    background: #f5f6fa;
+    border: 1px solid #eaedf5;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 11px;
+    transition: border-color 240ms ease, box-shadow 260ms ease;
+}
+.lk-topcat-card:hover .lk-topcat-thumb {
+    border-color: var(--brand-teal);
+    box-shadow: 0 12px 26px rgba(0, 0, 66, 0.09);
+}
+.lk-topcat-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 480ms var(--ease-smooth);
+}
+.lk-topcat-card:hover .lk-topcat-thumb img {
+    transform: scale(1.08);
+}
+.lk-topcat-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+}
+.lk-topcat-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--lk-navy);
+}
+
+/* View Collections — Full-Width & Split Editorial Banners */
+.lk-col-hero-banner {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    background: #0b1628;
+}
+.lk-col-hero-banner img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms var(--ease-smooth);
+}
+.lk-col-hero-banner:hover img {
+    transform: scale(1.045);
+}
+.lk-col-hero-overlay {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 48px;
+    background: linear-gradient(95deg, rgba(8, 13, 32, 0.88) 0%, rgba(8, 13, 32, 0.45) 55%, rgba(8, 13, 32, 0.08) 100%);
+    color: #fff;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+@media (max-width: 767px) {
+    .lk-col-hero-overlay { padding: 28px; min-height: 290px; }
+    .lk-col-hero-banner { min-height: 290px; }
+}
+
+.lk-col-split-card {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    height: 380px;
+    display: block;
+    background: #0b1628;
+}
+.lk-col-split-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    transition: transform 650ms var(--ease-smooth);
+}
+.lk-col-split-card:hover img {
+    transform: scale(1.06);
+}
+.lk-col-split-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 13, 32, 0.05) 35%, rgba(8, 13, 32, 0.86) 100%);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #fff;
+}
+
+/* Shop by Gender Tiles */
+.lk-gender-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    display: block;
+    background: #0d1633;
+}
+.lk-gender-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    transition: transform 600ms var(--ease-smooth);
+}
+.lk-gender-card:hover img {
+    transform: scale(1.07);
+}
+.lk-gender-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 13, 32, 0.02) 48%, rgba(8, 13, 32, 0.84) 100%);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #fff;
+}
+
+/* Exclusive Offers — Luxury Optical Pass Cards */
+.lk-offer-card {
+    position: relative;
+    border-radius: 22px;
+    padding: 26px 24px 22px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: #fff;
+    overflow: hidden;
+    transition: transform 280ms var(--ease-smooth), box-shadow 280ms var(--ease-smooth);
+}
+.lk-offer-card.theme-0 { background: linear-gradient(135deg, #070b24 0%, #142459 100%); }
+.lk-offer-card.theme-1 { background: linear-gradient(135deg, #0a3c47 0%, #0d7a82 100%); }
+.lk-offer-card.theme-2 { background: linear-gradient(135deg, #2b2112 0%, #63491f 100%); }
+.lk-offer-card::after {
+    content: '';
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+    top: -60px;
+    right: -50px;
+    pointer-events: none;
+}
+.lk-offer-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(8, 13, 32, 0.22);
+}
+.lk-offer-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #11daac;
+    margin-bottom: 14px;
+}
+.lk-offer-card.theme-2 .lk-offer-tag { color: #f7d88b; }
+.lk-offer-divider {
+    border-top: 1.5px dashed rgba(255, 255, 255, 0.24);
+    margin: 14px 0 16px;
+}
+.lk-code-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.96);
+    border: none;
+    color: var(--lk-navy);
+    font-weight: 800;
+    font-size: 13.5px;
+    letter-spacing: 0.1em;
+    padding: 10px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 200ms ease;
+}
+.lk-code-chip:hover {
+    background: #11daac;
+    color: #070b24;
+}
+
+/* Customer Reviews — Editorial Luxury Social Proof */
+.lk-reviews-band {
+    background: linear-gradient(180deg, #f3f5fb 0%, #eef2f9 100%);
+    padding: 64px 0;
+}
+.lk-reviews-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e7f4;
+    border-radius: 999px;
+    padding: 7px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--lk-navy);
+    box-shadow: 0 4px 14px rgba(8, 13, 32, 0.05);
+    margin-bottom: 14px;
+}
+.lk-review-card {
+    background: #ffffff;
+    border: 1px solid #e6eaf4;
+    border-top: 3.5px solid var(--brand-teal);
+    border-radius: 22px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    box-shadow: 0 10px 28px rgba(8, 13, 32, 0.05);
+    transition: transform 280ms var(--ease-smooth), box-shadow 280ms var(--ease-smooth), border-top-color 240ms ease;
+}
+.lk-review-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 44px rgba(8, 13, 32, 0.11);
+    border-top-color: var(--lk-navy);
+}
+.lk-review-quote-mark {
+    position: absolute;
+    top: 16px;
+    right: 22px;
+    font-family: var(--font-serif);
+    font-size: 62px;
+    line-height: 1;
+    color: rgba(0, 186, 198, 0.16);
+    pointer-events: none;
+    user-select: none;
+}
+.lk-review-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--lk-navy), var(--brand-teal));
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 66, 0.16);
+}
+.lk-review-stars {
+    display: inline-flex;
+    gap: 3px;
+    color: #f59e0b;
+    font-size: 13.5px;
+    margin-bottom: 10px;
+}
+.lk-review-product-pill {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 14px;
+    background: #f5f7fc;
+    border: 1px solid #eaedf6;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--lk-navy);
+    transition: background 180ms ease, border-color 180ms ease;
+}
+.lk-review-card:hover .lk-review-product-pill {
+    background: #eef6fa;
+    border-color: rgba(0, 186, 198, 0.45);
+}
+
+/* Contact Lens 6-Card Brand Showcase (Exact Reference Style) */
+.lk-cl-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #d9ecf9;
+    border: 1px solid #e3eef8;
+    transition: transform 280ms var(--ease-smooth), box-shadow 280ms var(--ease-smooth);
+    height: 100%;
+}
+.lk-cl-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 36px rgba(0, 0, 66, 0.11);
+}
+.lk-cl-media {
+    width: 100%;
+    aspect-ratio: 16 / 8.5;
+    overflow: hidden;
+    background: #eef4fa;
+}
+.lk-cl-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 520ms var(--ease-smooth);
+}
+.lk-cl-card:hover .lk-cl-media img {
+    transform: scale(1.055);
+}
+.lk-cl-footer {
+    background: #dceefa;
+    padding: 13px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.lk-cl-brand-mark {
+    color: #080d20;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+}
+.lk-cl-shop-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--lk-navy);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 16px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background 180ms ease, transform 180ms ease;
+}
+.lk-cl-card:hover .lk-cl-shop-btn {
+    background: var(--brand-teal-dark);
+    transform: translateX(2px);
+}
+
+/* Full-Bleed Edge-to-Edge FREE EYE TEST Clinical Showcase */
+.lk-eyetest-band {
+    position: relative;
+    background: linear-gradient(95deg, #f3f8fc 0%, #ffffff 42%, #ffffff 100%);
+    border-top: 1px solid #e7edf6;
+    border-bottom: 1px solid #e7edf6;
+    overflow: hidden;
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+}
+.lk-eyetest-photo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 56%;
+    overflow: hidden;
+}
+.lk-eyetest-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center right;
+    transition: transform 750ms var(--ease-smooth);
+}
+.lk-eyetest-band:hover .lk-eyetest-photo img {
+    transform: scale(1.035);
+}
+.lk-eyetest-fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #f3f8fc 0%, #ffffff 40%, rgba(255, 255, 255, 0.88) 49%, rgba(255, 255, 255, 0) 66%);
+    pointer-events: none;
+    z-index: 1;
+}
+.lk-eyetest-content {
+    position: relative;
+    z-index: 2;
+    padding: 54px 0;
+    max-width: 520px;
+}
+.lk-eyetest-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 186, 198, 0.12);
+    color: var(--brand-teal-dark);
+    border: 1px solid rgba(0, 186, 198, 0.35);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+.lk-eyetest-title {
+    font-size: clamp(34px, 4.4vw, 56px);
+    font-weight: 900;
+    color: var(--lk-navy);
+    letter-spacing: -0.025em;
+    line-height: 1.04;
+    margin-bottom: 12px;
+}
+.lk-eyetest-title em {
+    font-style: italic;
+    font-weight: 800;
+    color: var(--brand-teal-dark);
+    margin-right: 6px;
+}
+.lk-eyetest-perks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin-bottom: 26px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--lk-navy-muted);
+}
+.lk-eyetest-perks span i {
+    color: var(--lk-emerald);
+    margin-right: 5px;
+}
+.lk-eyetest-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--lk-navy);
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 700;
+    padding: 13px 38px;
+    border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(0, 0, 66, 0.16);
+    transition: all 220ms ease;
+}
+.lk-eyetest-btn:hover {
+    background: var(--brand-teal-dark);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(0, 152, 163, 0.28);
+}
+
+/* Full-Bleed BUY 1 GET 1 FREE Gold-Espresso Banner */
+.lk-bogo-banner {
+    position: relative;
+    background: radial-gradient(circle at 65% 55%, #44381f 0%, #231d11 48%, #0c0b08 100%);
+    overflow: hidden;
+    min-height: 410px;
+    display: flex;
+    align-items: center;
+    color: #fff;
+}
+.lk-bogo-photo {
+    position: absolute;
+    top: 0;
+    right: 3%;
+    bottom: 0;
+    width: 52%;
+    overflow: hidden;
+}
+.lk-bogo-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom right;
+    transition: transform 650ms var(--ease-smooth);
+}
+.lk-bogo-banner:hover .lk-bogo-photo img {
+    transform: scale(1.04);
+}
+.lk-bogo-fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #0c0b08 0%, #15120c 42%, rgba(21, 18, 12, 0.72) 52%, rgba(21, 18, 12, 0) 68%);
+    pointer-events: none;
+    z-index: 1;
+}
+.lk-bogo-content {
+    position: relative;
+    z-index: 2;
+    padding: 52px 0;
+    max-width: 540px;
+}
+.lk-bogo-headline {
+    font-size: clamp(24px, 2.8vw, 36px);
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+.lk-bogo-sub {
+    font-size: clamp(16px, 1.8vw, 22px);
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.9);
+}
+.lk-bogo-divider {
+    width: 48px;
+    height: 1.5px;
+    background: rgba(255, 255, 255, 0.55);
+    margin: 18px 0;
+}
+.lk-bogo-gold-text {
+    font-size: clamp(20px, 2.4vw, 30px);
+    font-weight: 800;
+    color: #e6c675;
+    line-height: 1.18;
+    margin-bottom: 24px;
+}
+.lk-bogo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 12px 64px;
+    transition: all 220ms ease;
+}
+.lk-bogo-btn:hover {
+    background: #e6c675;
+    border-color: #e6c675;
+    color: #100e09;
+    transform: translateY(-2px);
+}
+.lk-bogo-tnc {
+    position: absolute;
+    right: 12px;
+    top: 22px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.55);
+    z-index: 3;
+}
+
+@media (max-width: 991px) {
+    .lk-eyetest-photo, .lk-bogo-photo { width: 100%; opacity: 0.25; }
+    .lk-eyetest-fade, .lk-bogo-fade { display: none; }
+    .lk-eyetest-content, .lk-bogo-content { padding: 36px 0; }
+}

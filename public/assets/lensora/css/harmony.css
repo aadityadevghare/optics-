@@ -1,0 +1,690 @@
+/* ==========================================================================
+   LENSORA Harmony Theme — Exact Visual & Structural Match to lenskart.sg
+   ========================================================================== */
+
+:root {
+    --lk-topbar: #080d20;
+    --lk-navy: #000042;
+    --lk-navy-muted: #2d3156;
+    --lk-emerald: #0e7c5a;
+    --lk-blue-tag: #1864ab;
+    --lk-bento-bg: #f1f2f9;
+    --lk-bento-hover: #e7e9f6;
+    --lk-search-bg: #f3f4f8;
+    --lk-cream-pill: #faf3e5;
+    --lk-ice-pill: #ecf6fb;
+    --lk-lav-pill: #f4effa;
+    --lk-line: #eceef5;
+}
+
+/* Tier 1: Ultra-thin dark top announcement bar */
+.lk-topbar {
+    background: var(--lk-topbar);
+    color: #fff;
+    height: 36px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.lk-topbar a {
+    color: rgba(255, 255, 255, 0.92);
+}
+.lk-topbar a:hover {
+    color: var(--brand-mint);
+}
+
+/* Tier 2: Single sleek unified navigation row (exact lenskart.sg) */
+.lk-header {
+    position: sticky;
+    top: 0;
+    z-index: 1035;
+    background: #ffffff;
+    border-bottom: 1px solid var(--lk-line);
+    transition: box-shadow 260ms ease, background 260ms ease;
+}
+.lk-header.scrolled {
+    box-shadow: 0 8px 28px rgba(8, 13, 32, 0.09);
+}
+
+.lk-navbar {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    position: relative;
+}
+
+.lk-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.lk-logo svg {
+    width: 44px;
+    height: 24px;
+}
+
+.lk-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+.lk-nav-item {
+    position: static;
+}
+.lk-nav-link {
+    display: inline-flex;
+    align-items: center;
+    height: 68px;
+    padding: 0 11px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--lk-topbar);
+    position: relative;
+    white-space: nowrap;
+    transition: color 160ms ease;
+}
+.lk-nav-link::after {
+    content: '';
+    position: absolute;
+    left: 11px;
+    right: 11px;
+    bottom: 0;
+    height: 3px;
+    background: var(--lk-navy);
+    transform: scaleX(0);
+    transition: transform 200ms var(--ease-smooth);
+}
+.lk-nav-item:hover > .lk-nav-link,
+.lk-nav-item.active > .lk-nav-link {
+    color: var(--lk-navy);
+}
+.lk-nav-item:hover > .lk-nav-link::after {
+    transform: scaleX(1);
+}
+
+/* Inline pill search bar inside main nav row */
+.lk-search-wrap {
+    position: relative;
+    flex: 1;
+    max-width: 340px;
+    min-width: 190px;
+}
+.lk-search-input {
+    width: 100%;
+    height: 40px;
+    background: var(--lk-search-bg);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 0 14px 0 40px;
+    font-size: 13.5px;
+    color: var(--lk-topbar);
+    transition: all 200ms ease;
+}
+.lk-search-input::placeholder {
+    color: #5c6078;
+}
+.lk-search-input:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--lk-navy);
+    box-shadow: 0 0 0 3px rgba(0, 0, 66, 0.08);
+}
+.lk-search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    color: #363954;
+    pointer-events: none;
+}
+
+.lk-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+.lk-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--lk-topbar);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    position: relative;
+    transition: background 180ms ease;
+}
+.lk-icon-btn:hover {
+    background: var(--lk-search-bg);
+    color: var(--lk-navy);
+}
+.lk-icon-btn.profile-pill {
+    background: #eef0f7;
+    color: var(--lk-navy);
+}
+.lk-badge {
+    position: absolute;
+    top: 3px;
+    right: 2px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 99px;
+    background: var(--lk-emerald);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   Exact lenskart.sg 3-Column Thumbnail Mega Menu Dropdown
+   ========================================================================== */
+.lk-mega-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-top: 1px solid var(--lk-line);
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 28px 60px rgba(8, 13, 32, 0.16);
+    padding: 28px 0 34px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 200ms var(--ease-smooth), transform 200ms var(--ease-smooth), visibility 200ms;
+    z-index: 1045;
+    pointer-events: none;
+}
+.lk-nav-item:hover .lk-mega-panel,
+.lk-nav-item.open .lk-mega-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.lk-mega-col-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    min-height: 76px;
+    overflow: hidden;
+    position: relative;
+}
+.lk-mega-col-head.cream { background: linear-gradient(95deg, #fbf6eb 0%, #f5ebd5 100%); }
+.lk-mega-col-head.ice   { background: linear-gradient(95deg, #eff8fd 0%, #def0fa 100%); }
+.lk-mega-col-head.lav   { background: linear-gradient(95deg, #f6f1fb 0%, #eae1f6 100%); }
+
+.lk-mega-col-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--lk-navy);
+    line-height: 1.15;
+}
+.lk-mega-col-title span {
+    font-weight: 500;
+    font-size: 16px;
+}
+.lk-mega-col-perk {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--lk-blue-tag);
+    margin-top: 4px;
+}
+.lk-mega-col-thumb {
+    width: 68px;
+    height: 62px;
+    border-radius: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 66, 0.08);
+}
+
+.lk-mega-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 8px;
+    border-bottom: 1px solid #f0f2f7;
+    border-radius: 10px;
+    transition: background 160ms ease, transform 160ms ease;
+}
+.lk-mega-row:last-child {
+    border-bottom: none;
+}
+.lk-mega-row:hover {
+    background: #f6f7fb;
+    transform: translateX(3px);
+}
+.lk-mega-row-img {
+    width: 58px;
+    height: 46px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #f5f6f8;
+    border: 1px solid #eceef4;
+    flex-shrink: 0;
+}
+.lk-mega-row-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--lk-navy-muted);
+    line-height: 1.25;
+}
+.lk-mega-row-price {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--lk-topbar);
+    margin-top: 2px;
+}
+.lk-mega-row-chev {
+    margin-left: auto;
+    color: var(--lk-navy);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   Exact lenskart.sg Full-Bleed Dark Hero Campaign Carousel
+   ========================================================================== */
+.lk-hero {
+    position: relative;
+    background: #061419;
+    overflow: hidden;
+}
+.lk-hero-slide {
+    position: relative;
+    height: clamp(410px, 56vh, 520px);
+    min-height: 410px;
+    overflow: hidden;
+}
+.lk-hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 6.5s ease-out;
+}
+.carousel-item.active .lk-hero-slide img {
+    transform: scale(1.045);
+}
+.lk-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(95deg, rgba(4, 15, 22, 0.88) 0%, rgba(4, 24, 30, 0.56) 44%, rgba(4, 15, 22, 0.14) 100%);
+    display: flex;
+    align-items: center;
+}
+.lk-hero-giant {
+    font-family: var(--font-sans);
+    font-size: clamp(44px, 7.6vw, 96px);
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    color: #ffffff;
+    line-height: 0.98;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+.lk-hero-sub-italic {
+    font-size: clamp(16px, 2vw, 24px);
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.88);
+    text-transform: uppercase;
+    margin-bottom: 26px;
+}
+.lk-hero-corner-tag {
+    position: absolute;
+    top: 34px;
+    right: 42px;
+    text-align: right;
+    font-size: clamp(14px, 1.6vw, 20px);
+    font-weight: 300;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.82);
+    text-transform: uppercase;
+    line-height: 1.35;
+}
+.lk-hero-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 30px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    background: transparent;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 220ms ease;
+}
+.lk-hero-pill-btn:hover {
+    background: #fff;
+    color: var(--lk-topbar);
+    transform: translateY(-2px);
+}
+.lk-hero .carousel-indicators {
+    bottom: 16px;
+    gap: 8px;
+}
+.lk-hero .carousel-indicators button {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.45);
+    opacity: 1;
+    margin: 0;
+}
+.lk-hero .carousel-indicators button.active {
+    background: #fff;
+    transform: scale(1.2);
+}
+.lk-hero-arrow {
+    color: #fff;
+    font-size: 28px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   #Trending at LENSORA — Rounded Poster Grid (Screenshot 2 bottom)
+   ========================================================================== */
+.lk-trending-section {
+    padding: 46px 0 36px;
+}
+.lk-trending-heading {
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 800;
+    color: var(--lk-navy);
+    letter-spacing: -0.02em;
+    margin-bottom: 22px;
+}
+.lk-poster-card {
+    display: block;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    background: #0d1633;
+    transition: transform 320ms var(--ease-smooth), box-shadow 320ms var(--ease-smooth);
+}
+.lk-poster-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 36px rgba(8, 13, 32, 0.16);
+}
+.lk-poster-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 600ms var(--ease-smooth);
+}
+.lk-poster-card:hover img {
+    transform: scale(1.06);
+}
+.lk-poster-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 13, 32, 0.05) 38%, rgba(8, 13, 32, 0.86) 100%);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #fff;
+}
+
+/* ==========================================================================
+   4-Card Soft-Lavender Bento Services Row (EXACT Screenshot 1!)
+   ========================================================================== */
+.lk-bento-row {
+    padding: 18px 0 42px;
+}
+.lk-bento-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    background: linear-gradient(155deg, #f6f6fc 0%, #f1f2fa 55%, #e9ebf8 100%);
+    border: 1px solid #e6e8f5;
+    border-radius: 22px;
+    padding: 24px 22px 0;
+    height: 390px;
+    overflow: hidden;
+    transition: background 240ms ease, transform 280ms var(--ease-smooth), box-shadow 280ms var(--ease-smooth);
+}
+.lk-bento-card::before {
+    content: '';
+    position: absolute;
+    width: 140%;
+    height: 72%;
+    left: -20%;
+    bottom: -18%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+.lk-bento-card:hover {
+    background: linear-gradient(155deg, #f1f2fb 0%, #e9ebf8 100%);
+    transform: translateY(-5px);
+    box-shadow: 0 18px 36px rgba(0, 0, 66, 0.09);
+}
+.lk-bento-pill {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--lk-emerald);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 13px;
+    border-radius: 999px;
+    width: fit-content;
+    margin-bottom: 14px;
+}
+.lk-bento-title {
+    font-size: clamp(20px, 2vw, 24px);
+    font-weight: 800;
+    color: var(--lk-navy);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    max-width: 230px;
+    position: relative;
+    z-index: 2;
+}
+.lk-bento-visual {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    margin: 0 -22px;
+    padding-top: 4px;
+}
+.lk-bento-visual img.lk-bento-cutout {
+    width: 92%;
+    height: 240px;
+    object-fit: contain;
+    object-position: bottom right;
+    mix-blend-mode: multiply;
+    transition: transform 420ms var(--ease-smooth);
+}
+.lk-bento-card:hover .lk-bento-visual img.lk-bento-cutout {
+    transform: scale(1.05);
+}
+.lk-bento-tryon-wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 246px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin: 0 auto;
+    overflow: hidden;
+}
+.lk-tryon-avatar-img {
+    height: 244px;
+    width: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    mix-blend-mode: multiply;
+    display: block;
+    transition: transform 420ms var(--ease-smooth);
+}
+.lk-bento-card:hover .lk-tryon-avatar-img {
+    transform: scale(1.045);
+}
+.lk-tryon-scan-frame {
+    position: absolute;
+    width: 158px;
+    height: 136px;
+    top: 32px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    pointer-events: none;
+    z-index: 3;
+    -webkit-mask-image: linear-gradient(180deg, #000 45%, rgba(0, 0, 0, 0.28) 100%);
+    mask-image: linear-gradient(180deg, #000 45%, rgba(0, 0, 0, 0.28) 100%);
+}
+.lk-tryon-scan-corner {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border: 6px solid rgba(255, 255, 255, 0.96);
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 66, 0.22));
+    transition: transform 320ms var(--ease-smooth);
+}
+.lk-tryon-scan-corner.tl { top: 0; left: 0; border-right: 0; border-bottom: 0; border-radius: 12px 0 0 0; }
+.lk-tryon-scan-corner.tr { top: 0; right: 0; border-left: 0; border-bottom: 0; border-radius: 0 12px 0 0; }
+.lk-tryon-scan-corner.bl { bottom: 0; left: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 12px; }
+.lk-tryon-scan-corner.br { bottom: 0; right: 0; border-left: 0; border-top: 0; border-radius: 0 0 12px 0; }
+.lk-bento-card:hover .lk-tryon-scan-corner.tl { transform: translate(-3px, -3px); }
+.lk-bento-card:hover .lk-tryon-scan-corner.tr { transform: translate(3px, -3px); }
+.lk-bento-card:hover .lk-tryon-scan-corner.bl { transform: translate(-3px, 3px); }
+.lk-bento-card:hover .lk-tryon-scan-corner.br { transform: translate(3px, 3px); }
+.lk-tryon-scan-line {
+    display: none;
+}
+.lk-bento-card:hover .lk-tryon-scan-line {
+    display: block;
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    height: 2px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, transparent 0%, rgba(17, 218, 172, 0.85) 50%, transparent 100%);
+    top: 16px;
+    animation: lkScanSweep 1.8s ease-in-out infinite;
+}
+@keyframes lkScanSweep {
+    0%, 100% { top: 12px; }
+    50% { top: 110px; }
+}
+.lk-bento-phone {
+    width: 78%;
+    height: 224px;
+    background: linear-gradient(180deg, #eff8ff 0%, #ddf1ff 100%);
+    border: 6px solid #0b0e18;
+    border-bottom: none;
+    border-radius: 26px 26px 0 0;
+    padding: 18px 10px 6px;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    box-shadow: 0 -6px 24px rgba(8, 13, 32, 0.12);
+    transition: transform 380ms var(--ease-smooth);
+}
+.lk-bento-card:hover .lk-bento-phone {
+    transform: translateY(-4px);
+}
+.lk-phone-island {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: 54px;
+    height: 12px;
+    border-radius: 999px;
+    background: #0b0e18;
+}
+.lk-bento-arrow {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--lk-navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 6px 18px rgba(0, 0, 66, 0.12);
+    z-index: 4;
+    transition: transform 220ms ease, background 220ms ease, color 220ms ease;
+}
+.lk-bento-card:hover .lk-bento-arrow {
+    background: var(--lk-navy);
+    color: #fff;
+    transform: translateX(4px);
+}
+
+/* Split Express Banner ("Last-minute lens emergency?" from Screenshot 1) */
+.lk-split-banner {
+    background: linear-gradient(100deg, #f3f9fc 0%, #e7f3fa 52%, #dceef7 100%);
+    border-radius: 24px;
+    overflow: hidden;
+    margin: 12px 0 44px;
+    border: 1px solid #e1edf5;
+}
+.lk-split-title {
+    font-size: clamp(28px, 3.6vw, 44px);
+    font-weight: 800;
+    color: var(--lk-navy);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+}
+
+@media (max-width: 1199px) {
+    .lk-nav-link { padding: 0 8px; font-size: 11.5px; }
+    .lk-search-wrap { max-width: 220px; min-width: 150px; }
+}
+@media (max-width: 991px) {
+    .lk-hero-corner-tag { display: none; }
+    .lk-bento-card { height: 300px; }
+}

@@ -1,0 +1,481 @@
+/* ==========================================================================
+   LENSORA Cinema Motion Engine — Video-Grade Dynamic Homepage
+   Smooth 60fps GPU-composited motion, reels, light sweeps, marquees & parallax
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Hero Cinema Stage (Native <video> + Ken Burns Film Camera Fallback)
+   -------------------------------------------------------------------------- */
+.lk-hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.lk-hero-motion-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* Filmic multi-direction camera movement (mimics slow commercial video dolly) */
+@keyframes lkCamDollyIn {
+    0%   { transform: scale(1.02) translate3d(0, 0, 0); }
+    50%  { transform: scale(1.13) translate3d(-1.8%, -1.2%, 0); }
+    100% { transform: scale(1.02) translate3d(0, 0, 0); }
+}
+@keyframes lkCamPanRight {
+    0%   { transform: scale(1.12) translate3d(-2.2%, 0.6%, 0); }
+    50%  { transform: scale(1.05) translate3d(2.0%, -1.0%, 0); }
+    100% { transform: scale(1.12) translate3d(-2.2%, 0.6%, 0); }
+}
+@keyframes lkCamCraneUp {
+    0%   { transform: scale(1.10) translate3d(1.2%, 1.8%, 0); }
+    50%  { transform: scale(1.04) translate3d(-1.4%, -1.6%, 0); }
+    100% { transform: scale(1.10) translate3d(1.2%, 1.8%, 0); }
+}
+
+.lk-hero-slide .lk-cam-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    will-change: transform;
+    animation-duration: 14s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+.lk-hero-slide .lk-cam-1 { animation-name: lkCamDollyIn; }
+.lk-hero-slide .lk-cam-2 { animation-name: lkCamPanRight; }
+.lk-hero-slide .lk-cam-3 { animation-name: lkCamCraneUp; }
+
+.lk-hero.is-paused .lk-cam-img,
+.lk-hero.is-paused .lk-light-sweep,
+.lk-hero.is-paused .lk-hero-progress-fill {
+    animation-play-state: paused !important;
+}
+
+/* Studio diagonal optical lens glare sweep */
+.lk-light-sweep {
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    width: 34%;
+    background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.03) 35%,
+        rgba(17, 218, 172, 0.14) 48%,
+        rgba(255, 255, 255, 0.16) 52%,
+        transparent 68%
+    );
+    transform: skewX(-22deg) translateX(-220%);
+    animation: lkSweepBeam 7.5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+@keyframes lkSweepBeam {
+    0%   { transform: skewX(-22deg) translateX(-220%); opacity: 0; }
+    14%  { opacity: 1; }
+    52%  { transform: skewX(-22deg) translateX(460%); opacity: 0.9; }
+    58%  { opacity: 0; }
+    100% { transform: skewX(-22deg) translateX(460%); opacity: 0; }
+}
+
+/* Ambient specular bokeh particle canvas */
+#heroMotionCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Ensure text/overlay always sits cleanly above video/canvas */
+.lk-hero-overlay {
+    z-index: 2;
+}
+
+/* Subtle cinema status badge & Play/Pause control bar */
+.lk-cinema-controls {
+    position: absolute;
+    right: 28px;
+    bottom: 20px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.lk-hero-counter {
+    background: rgba(8, 13, 32, 0.56);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: rgba(255, 255, 255, 0.9);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+.lk-hero-slide {
+    height: clamp(440px, 60vh, 550px);
+    min-height: 440px;
+}
+.lk-hero-overlay {
+    padding-bottom: 40px;
+}
+.lk-cinema-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(8, 13, 32, 0.56);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 200ms ease;
+}
+.lk-cinema-pill:hover {
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--lk-topbar);
+    border-color: #fff;
+}
+.lk-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #11daac;
+    box-shadow: 0 0 8px #11daac;
+    animation: livePulse 1.5s infinite ease-in-out;
+}
+.lk-hero.is-paused .lk-live-dot {
+    background: #f2b63d;
+    box-shadow: none;
+    animation: none;
+}
+
+/* Bottom film timeline progress bar */
+.lk-hero-progress-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3.5px;
+    background: rgba(255, 255, 255, 0.2);
+    z-index: 10;
+}
+.lk-hero-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00bac6 0%, #11daac 60%, #ffffff 100%);
+    transition: width 80ms linear;
+}
+
+/* --------------------------------------------------------------------------
+   2. Infinite Moving Campaign Marquee Ticker
+   -------------------------------------------------------------------------- */
+.lk-marquee-strip {
+    background: var(--lk-topbar);
+    color: #fff;
+    padding: 12px 0;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+}
+.lk-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: lkMarqueeScroll 34s linear infinite;
+    will-change: transform;
+}
+.lk-marquee-strip:hover .lk-marquee-track {
+    animation-play-state: paused;
+}
+.lk-marquee-group {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+    padding-right: 38px;
+}
+.lk-marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.92);
+}
+.lk-marquee-item i {
+    color: #11daac;
+    font-size: 14px;
+}
+@keyframes lkMarqueeScroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* --------------------------------------------------------------------------
+   3. #Trending at LENSORA — Autoplaying Motion Video Reel Cards
+   -------------------------------------------------------------------------- */
+.lk-reel-card {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    background: #0b132b;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(8, 13, 32, 0.08);
+    transition: transform 320ms var(--ease-smooth), box-shadow 320ms var(--ease-smooth);
+}
+.lk-reel-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 22px 46px rgba(8, 13, 32, 0.22);
+}
+
+.lk-reel-frames {
+    position: absolute;
+    inset: 0;
+}
+.lk-reel-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.02);
+    transition: opacity 750ms ease;
+    will-change: opacity, transform;
+}
+.lk-reel-frame.active {
+    opacity: 1;
+    animation: lkReelKenBurns 4.8s ease-out forwards;
+}
+.lk-reel-frame.alt-pan.active {
+    animation: lkReelPan 4.8s ease-out forwards;
+}
+@keyframes lkReelKenBurns {
+    0%   { transform: scale(1.01) translate3d(0, 0, 0); }
+    100% { transform: scale(1.13) translate3d(-1.5%, -1%, 0); }
+}
+@keyframes lkReelPan {
+    0%   { transform: scale(1.12) translate3d(-2%, 0.8%, 0); }
+    100% { transform: scale(1.03) translate3d(2%, -1%, 0); }
+}
+.lk-reel-card.is-paused .lk-reel-frame.active,
+.lk-reel-card.is-paused .lk-reel-seg-fill {
+    animation-play-state: paused !important;
+}
+
+/* Native video inside reel card (auto-activated if .mp4 exists) */
+.lk-reel-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* Story progress bars at top of reel card */
+.lk-reel-progress {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    gap: 5px;
+    z-index: 4;
+}
+.lk-reel-seg {
+    flex: 1;
+    height: 3px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.34);
+    overflow: hidden;
+}
+.lk-reel-seg-fill {
+    height: 100%;
+    width: 0%;
+    background: #fff;
+    border-radius: 99px;
+}
+.lk-reel-seg.done .lk-reel-seg-fill {
+    width: 100%;
+}
+.lk-reel-seg.active .lk-reel-seg-fill {
+    animation: lkSegFill 4.2s linear forwards;
+}
+@keyframes lkSegFill {
+    from { width: 0%; }
+    to   { width: 100%; }
+}
+
+/* Top corner glass badges on reel */
+.lk-reel-hud {
+    position: absolute;
+    top: 24px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 4;
+}
+.lk-reel-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(8, 13, 32, 0.56);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.lk-reel-toggle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(8, 13, 32, 0.5);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    transition: all 180ms ease;
+}
+.lk-reel-toggle:hover {
+    background: #fff;
+    color: var(--lk-topbar);
+}
+
+.lk-reel-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 13, 32, 0.16) 0%, rgba(8, 13, 32, 0.04) 40%, rgba(8, 13, 32, 0.88) 100%);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #fff;
+    z-index: 3;
+}
+.lk-reel-watch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #11daac;
+    margin-top: 6px;
+}
+.lk-reel-card:hover .lk-reel-watch-btn {
+    color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   4. Continuous Idle AR Scan Pulse on Try-On Card
+   -------------------------------------------------------------------------- */
+@keyframes lkBracketBreathe {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.035); }
+}
+.lk-tryon-scan-frame {
+    animation: lkBracketBreathe 3.2s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   5. Infinite Moving Brand Houses Marquee
+   -------------------------------------------------------------------------- */
+.lk-brand-marquee {
+    overflow: hidden;
+    position: relative;
+    padding: 8px 0;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+.lk-brand-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: lkMarqueeScroll 28s linear infinite;
+    will-change: transform;
+}
+.lk-brand-marquee:hover .lk-brand-marquee-track {
+    animation-play-state: paused;
+}
+.lk-brand-marquee-group {
+    display: flex;
+    gap: 18px;
+    padding-right: 18px;
+}
+.lk-brand-pill-card {
+    width: 220px;
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 20px 18px;
+    text-align: center;
+    flex-shrink: 0;
+    transition: all 240ms ease;
+}
+.lk-brand-pill-card:hover {
+    border-color: var(--brand-teal);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+/* --------------------------------------------------------------------------
+   6. Reel Lightbox Modal Stage
+   -------------------------------------------------------------------------- */
+.lk-lightbox-stage {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    max-height: 520px;
+    width: 100%;
+    background: #080d20;
+}
+.lk-lightbox-stage img,
+.lk-lightbox-stage video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Respect accessibility reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    .lk-hero-slide .lk-cam-img,
+    .lk-light-sweep,
+    .lk-marquee-track,
+    .lk-brand-marquee-track,
+    .lk-reel-frame.active,
+    .lk-tryon-scan-frame,
+    .lk-tryon-scan-line {
+        animation: none !important;
+    }
+}

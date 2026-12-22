@@ -1,0 +1,782 @@
+/* ==========================================================================
+   LENSORA Main Layout — Header, Mega Menus, Hero, Sections & Footer
+   ========================================================================== */
+
+/* Announcement / Utility Bar */
+.utility-bar {
+    background-color: var(--brand-navy);
+    color: rgba(255, 255, 255, 0.88);
+    height: var(--utility-h);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+.utility-bar a {
+    color: rgba(255, 255, 255, 0.88);
+    transition: color var(--transition-fast);
+}
+.utility-bar a:hover {
+    color: var(--brand-mint);
+}
+.utility-divider {
+    color: rgba(255, 255, 255, 0.25);
+    margin: 0 10px;
+}
+
+/* Sticky Main Header Wrapper */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: var(--bg-white);
+    box-shadow: 0 2px 16px rgba(0, 0, 66, 0.05);
+    transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+.site-header.scrolled {
+    box-shadow: 0 6px 26px rgba(0, 0, 66, 0.10);
+}
+
+/* Tier 2: Brand + Search + Action Icons */
+.header-main {
+    min-height: var(--main-header-h);
+    border-bottom: 1px solid var(--border-light);
+    background: var(--bg-white);
+}
+
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    color: var(--brand-navy);
+    line-height: 1;
+}
+.brand-logo:hover {
+    color: var(--brand-navy);
+}
+.brand-logo-mark {
+    width: 44px;
+    height: 28px;
+    flex-shrink: 0;
+}
+.brand-logo-sub {
+    display: block;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    color: var(--brand-teal-dark);
+    margin-top: 2px;
+}
+
+/* Prominent Center Search Bar */
+.header-search-wrap {
+    position: relative;
+    flex: 1;
+    max-width: 560px;
+}
+.header-search-form {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.header-search-input {
+    width: 100%;
+    height: 44px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--border-medium);
+    background: var(--bg-surface);
+    padding: 0 48px 0 44px;
+    font-size: 14px;
+    color: var(--text-primary);
+    transition: all var(--transition-fast);
+}
+.header-search-input:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--brand-navy);
+    box-shadow: 0 0 0 4px rgba(0, 186, 198, 0.14);
+}
+.header-search-icon {
+    position: absolute;
+    left: 16px;
+    color: var(--text-muted);
+    font-size: 16px;
+    pointer-events: none;
+}
+.header-search-btn {
+    position: absolute;
+    right: 6px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: var(--brand-navy);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--transition-fast);
+}
+.header-search-btn:hover {
+    background: var(--brand-teal-dark);
+}
+
+/* Live Search Dropdown */
+.search-results-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    max-height: 420px;
+    overflow-y: auto;
+    z-index: 1050;
+    display: none;
+}
+.search-results-dropdown.open {
+    display: block;
+    animation: heroFadeUp 0.22s var(--ease-smooth) both;
+}
+.search-result-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-light);
+    transition: background var(--transition-fast);
+}
+.search-result-item:hover {
+    background: var(--bg-surface);
+}
+.search-result-item img {
+    width: 56px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: var(--radius-xs);
+    background: var(--bg-studio);
+}
+
+/* Right Header Action Icons */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.header-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--brand-navy);
+    background: transparent;
+    border: none;
+    position: relative;
+    transition: background var(--transition-fast), color var(--transition-fast);
+    white-space: nowrap;
+}
+.header-action-btn:hover {
+    background: var(--bg-surface);
+    color: var(--brand-teal-dark);
+}
+.header-action-btn i {
+    font-size: 19px;
+}
+.header-badge {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--radius-pill);
+    background: var(--brand-teal-dark);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+/* Tier 3: Category Navigation & Mega Menu Bar */
+.header-nav-bar {
+    background: var(--bg-white);
+    min-height: var(--nav-bar-h);
+    border-bottom: 1px solid var(--border-light);
+    position: relative;
+}
+.mega-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.mega-nav-item {
+    position: static;
+}
+.mega-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 12px 15px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--brand-navy);
+    position: relative;
+    transition: color var(--transition-fast);
+    white-space: nowrap;
+}
+.mega-nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 15px;
+    right: 15px;
+    height: 3px;
+    background: var(--brand-teal);
+    border-radius: 3px 3px 0 0;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--transition-fast);
+}
+.mega-nav-item:hover > .mega-nav-link,
+.mega-nav-item.active > .mega-nav-link {
+    color: var(--brand-teal-dark);
+}
+.mega-nav-item:hover > .mega-nav-link::after,
+.mega-nav-item.active > .mega-nav-link::after {
+    transform: scaleX(1);
+}
+
+/* Quick Feature Chips on right of Nav Bar */
+.nav-feature-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition: all var(--transition-fast);
+}
+.nav-chip-tryon {
+    background: var(--brand-mint-soft);
+    color: #065f46;
+    border: 1px solid rgba(17, 218, 172, 0.35);
+}
+.nav-chip-tryon:hover {
+    background: var(--brand-mint);
+    color: var(--brand-navy);
+}
+.nav-chip-eyetest {
+    background: #eff6ff;
+    color: var(--brand-navy);
+    border: 1px solid rgba(0, 0, 66, 0.14);
+}
+.nav-chip-eyetest:hover {
+    background: var(--brand-navy);
+    color: #fff;
+}
+
+/* Mega Menu Dropdown Panel */
+.mega-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid var(--border-light);
+    box-shadow: 0 22px 50px rgba(0, 0, 66, 0.14);
+    padding: 28px 0 32px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 220ms var(--ease-smooth), transform 220ms var(--ease-smooth), visibility 220ms;
+    z-index: 1040;
+    pointer-events: none;
+}
+.mega-nav-item:hover .mega-dropdown,
+.mega-nav-item.open .mega-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+.mega-col-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+.mega-link-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.mega-link-list li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    transition: all var(--transition-fast);
+}
+.mega-link-list li a:hover {
+    color: var(--brand-teal-dark);
+    padding-left: 5px;
+}
+.mega-promo-card {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    height: 100%;
+    min-height: 210px;
+    display: block;
+    background: var(--brand-navy);
+}
+.mega-promo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s var(--ease-smooth);
+}
+.mega-promo-card:hover img {
+    transform: scale(1.06);
+}
+.mega-promo-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 66, 0.08) 0%, rgba(0, 0, 66, 0.82) 100%);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #fff;
+}
+
+/* ==========================================================================
+   Hero Campaign Carousel
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    background: var(--brand-navy);
+}
+.hero-slide {
+    position: relative;
+    height: clamp(420px, 58vh, 580px);
+    min-height: 420px;
+    overflow: hidden;
+}
+.hero-slide-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 6s ease-out;
+}
+.carousel-item.active .hero-slide-img {
+    transform: scale(1.04);
+}
+.hero-slide-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(95deg, rgba(0, 0, 46, 0.82) 0%, rgba(0, 0, 46, 0.45) 46%, rgba(0, 0, 46, 0.04) 85%);
+    display: flex;
+    align-items: center;
+}
+.hero-content {
+    max-width: 560px;
+    color: #fff;
+}
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(17, 218, 172, 0.18);
+    border: 1px solid rgba(17, 218, 172, 0.5);
+    color: var(--brand-mint);
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+.hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 4.6vw, 56px);
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 16px;
+}
+.hero-subtitle {
+    font-size: clamp(14.5px, 1.4vw, 17px);
+    color: rgba(255, 255, 255, 0.86);
+    margin-bottom: 26px;
+    line-height: 1.6;
+}
+.hero-section .carousel-indicators {
+    bottom: 18px;
+    gap: 6px;
+}
+.hero-section .carousel-indicators button {
+    width: 28px;
+    height: 4px;
+    border-radius: 4px;
+    border: none;
+    background: rgba(255, 255, 255, 0.45);
+    transition: all var(--transition-base);
+    opacity: 1;
+}
+.hero-section .carousel-indicators button.active {
+    width: 48px;
+    background: var(--brand-mint);
+}
+.hero-ctrl-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--brand-navy);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-fast);
+}
+.hero-ctrl-btn:hover {
+    background: var(--brand-mint);
+    transform: scale(1.08);
+}
+
+/* ==========================================================================
+   USP Value Strip
+   ========================================================================== */
+.usp-strip {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-light);
+    padding: 18px 0;
+}
+.usp-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.usp-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--border-light);
+    color: var(--brand-teal-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+.usp-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--brand-navy);
+    line-height: 1.25;
+}
+.usp-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Quick Category Bubbles (Lenskart signature strip)
+   ========================================================================== */
+.cat-strip-card {
+    display: block;
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    text-align: center;
+    padding: 12px 10px 14px;
+    transition: all var(--transition-base);
+    height: 100%;
+}
+.cat-strip-card:hover {
+    border-color: var(--brand-teal);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+.cat-strip-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--bg-studio);
+    margin-bottom: 10px;
+}
+.cat-strip-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease-smooth);
+}
+.cat-strip-card:hover .cat-strip-img img {
+    transform: scale(1.07);
+}
+.cat-strip-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--brand-navy);
+    margin-bottom: 2px;
+}
+.cat-strip-count {
+    font-size: 11.5px;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Shop by Shape Section
+   ========================================================================== */
+.shape-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: 1.5px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 20px 14px;
+    transition: all var(--transition-base);
+    height: 100%;
+    text-align: center;
+}
+.shape-card svg {
+    width: 88px;
+    height: 36px;
+    color: var(--brand-navy);
+    margin-bottom: 12px;
+    transition: transform var(--transition-base), color var(--transition-fast);
+}
+.shape-card:hover {
+    border-color: var(--brand-navy);
+    background: var(--bg-tinted);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-sm);
+}
+.shape-card:hover svg {
+    color: var(--brand-teal-dark);
+    transform: scale(1.08);
+}
+.shape-card-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--brand-navy);
+}
+.shape-card-hint {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   Material Showcase Cards
+   ========================================================================== */
+.material-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    height: 280px;
+    background: var(--brand-navy);
+    display: block;
+}
+.material-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.65s var(--ease-smooth);
+}
+.material-card:hover img {
+    transform: scale(1.08);
+}
+.material-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 46, 0.08) 0%, rgba(0, 0, 46, 0.85) 100%);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #fff;
+}
+.material-pill {
+    display: inline-block;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--brand-mint);
+    margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   Brand Collection Cards
+   ========================================================================== */
+.brand-card {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    transition: all var(--transition-base);
+}
+.brand-card:hover {
+    border-color: var(--brand-teal);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+}
+.brand-monogram {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--brand-navy);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+}
+.brand-tagline {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Store Experience & Eye Test Section
+   ========================================================================== */
+.store-exp-banner {
+    background: linear-gradient(125deg, var(--brand-navy) 0%, #0b2447 55%, #0e4f62 100%);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    color: #fff;
+    box-shadow: var(--shadow-lg);
+}
+.store-exp-service {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    transition: background var(--transition-fast), transform var(--transition-fast);
+    height: 100%;
+}
+.store-exp-service:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+    background: var(--brand-navy);
+    color: rgba(255, 255, 255, 0.78);
+    padding: 64px 0 28px;
+    margin-top: 60px;
+}
+.footer-heading {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 18px;
+}
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.footer-links li {
+    margin-bottom: 10px;
+}
+.footer-links a {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 14px;
+    transition: all var(--transition-fast);
+}
+.footer-links a:hover {
+    color: var(--brand-mint);
+    padding-left: 4px;
+}
+.footer-social a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    transition: all var(--transition-fast);
+}
+.footer-social a:hover {
+    background: var(--brand-mint);
+    border-color: var(--brand-mint);
+    color: var(--brand-navy);
+    transform: translateY(-3px);
+}
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 44px;
+    padding-top: 22px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.58);
+}
+
+/* 7-column symmetric grid for Shop by Shape on desktop */
+@media (min-width: 992px) {
+    .row-cols-lg-7 > * {
+        flex: 0 0 auto;
+        width: 14.285714%;
+    }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 991px) {
+    .hero-slide {
+        height: 410px;
+        min-height: 380px;
+    }
+    .hero-slide-overlay {
+        background: linear-gradient(180deg, rgba(0, 0, 46, 0.35) 0%, rgba(0, 0, 46, 0.86) 100%);
+        align-items: flex-end;
+        padding-bottom: 48px;
+    }
+    .utility-bar {
+        display: none;
+    }
+}
